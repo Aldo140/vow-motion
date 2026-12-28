@@ -1,0 +1,500 @@
+/* The weekend programme: where to be, when, and what to wear, in the light of each moment. */
+.guest-weekend {
+  --wk-ink: var(--guest-ink, #24312f);
+  --wk-bg: var(--guest-bg, #f6f0e4);
+  --wk-accent: var(--guest-accent, #1f6f6b);
+  --wk-soft: color-mix(in srgb, var(--wk-accent) 7%, var(--wk-bg));
+  --wk-edge: color-mix(in srgb, var(--wk-ink) 12%, transparent);
+  position: relative;
+  padding: clamp(72px, 10vw, 140px) clamp(18px, 5vw, 72px)
+    clamp(80px, 10vw, 150px);
+  background: var(--wk-bg);
+  color: var(--wk-ink);
+  scroll-margin-top: 24px;
+}
+.guest-weekend:focus {
+  outline: none;
+}
+.guest-weekend > * {
+  max-width: 1180px;
+  margin-inline: auto;
+}
+
+/* Head */
+.weekend-head {
+  display: grid;
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .weekend-head {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+  .weekend-head-copy {
+    order: -1;
+  }
+}
+.weekend-sky-art {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 11;
+  border-radius: 999px 999px 32px 32px;
+  background: linear-gradient(
+    180deg,
+    #f6dcaa 0%,
+    #f1b98a 46%,
+    #e48f7d 72%,
+    #c97a7f 100%
+  );
+  box-shadow:
+    0 30px 60px -36px color-mix(in srgb, #b25f4f 70%, transparent),
+    inset 0 0 0 1px rgb(255 255 255 / 0.28);
+  isolation: isolate;
+}
+@media (min-width: 900px) {
+  .weekend-sky-art {
+    aspect-ratio: 4 / 5;
+    max-width: 430px;
+    justify-self: end;
+    width: 100%;
+  }
+}
+.weekend-sky-sun {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 42%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 45%,
+    #fff4d2 0%,
+    #ffd98e 55%,
+    #f8b878 100%
+  );
+  box-shadow: 0 0 80px 26px rgb(255 214 150 / 0.55);
+}
+.weekend-sky-sea {
+  position: absolute;
+  inset: 62% 0 0;
+  z-index: 1;
+  background:
+    radial-gradient(
+      ellipse 22% 70% at 50% 0%,
+      rgb(255 226 170 / 0.75),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 60% 18% at 50% 0%,
+      rgb(255 236 200 / 0.5),
+      transparent 80%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--wk-accent) 72%, #f2a787) 0%,
+      color-mix(in srgb, var(--wk-accent) 88%, #10232a) 100%
+    );
+}
+.weekend-blossom {
+  position: absolute;
+  z-index: 2;
+  right: 6%;
+  bottom: 6%;
+  width: 26%;
+  rotate: -8deg;
+  filter: drop-shadow(0 6px 10px rgb(40 20 20 / 0.2));
+}
+.weekend-kicker {
+  margin: 0 0 14px;
+  font-family: var(--guest-display, serif);
+  font-style: italic;
+  font-size: clamp(19px, 2vw, 23px);
+  color: color-mix(in srgb, var(--wk-accent) 82%, var(--wk-ink));
+}
+.weekend-head h2 {
+  margin: 0;
+  font-family: var(--guest-display, serif);
+  font-weight: 400;
+  font-size: clamp(48px, 8.4vw, 104px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.weekend-lede {
+  max-width: 34ch;
+  margin: 24px 0 30px;
+  font-size: clamp(17px, 1.6vw, 19px);
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--wk-ink) 82%, transparent);
+}
+
+/* Buttons */
+.weekend-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--wk-ink) 22%, transparent);
+  background: color-mix(in srgb, var(--wk-bg) 70%, white);
+  color: var(--wk-ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.weekend-button-solid {
+  border-color: transparent;
+  background: var(--wk-accent);
+  color: #fff;
+  box-shadow: 0 14px 28px -18px color-mix(in srgb, var(--wk-accent) 90%, black);
+}
+.weekend-button:hover {
+  transform: translateY(-2px);
+}
+.weekend-button:focus-visible,
+.weekend-glance a:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--wk-accent) 60%, transparent);
+  outline-offset: 3px;
+}
+
+/* At a glance */
+.weekend-glance {
+  margin-top: clamp(44px, 6vw, 72px);
+}
+.weekend-glance ol {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.weekend-glance a {
+  display: grid;
+  gap: 6px;
+  height: 100%;
+  padding: 16px 14px 18px;
+  border-radius: 20px;
+  background: var(--wk-soft);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+.weekend-glance a:hover {
+  background: color-mix(in srgb, var(--wk-accent) 14%, var(--wk-bg));
+  transform: translateY(-3px);
+}
+.glance-day {
+  font-size: 13px;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--wk-accent) 85%, var(--wk-ink));
+}
+.weekend-glance strong {
+  font-family: var(--guest-display, serif);
+  font-weight: 400;
+  font-size: clamp(18px, 2.2vw, 26px);
+  line-height: 1.1;
+}
+.glance-time {
+  font-size: 14px;
+  color: color-mix(in srgb, var(--wk-ink) 70%, transparent);
+}
+@media (min-width: 900px) {
+  .weekend-glance a {
+    padding: 22px 24px 24px;
+  }
+}
+
+/* Moments */
+.weekend-moments {
+  display: grid;
+  gap: clamp(44px, 8vw, 110px);
+  margin-top: clamp(48px, 8vw, 110px);
+  padding: 0;
+  list-style: none;
+}
+.weekend-moment {
+  display: grid;
+  gap: clamp(22px, 4vw, 64px);
+  align-items: center;
+  scroll-margin-top: 24px;
+}
+@media (min-width: 900px) {
+  .weekend-moment.is-main .weekend-sky {
+    min-height: 540px;
+  }
+}
+.weekend-moment:focus {
+  outline: none;
+}
+@media (min-width: 900px) {
+  .weekend-moment {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  }
+  .weekend-moment:nth-child(even) .weekend-sky {
+    order: 2;
+  }
+}
+
+.weekend-sky {
+  --sky-a: #e7f0ec;
+  --sky-b: #f7ecd8;
+  --sea: color-mix(in srgb, var(--wk-accent) 30%, #cfe5e4);
+  --sun: #fff1c9;
+  --scene-ink: var(--wk-ink);
+  --sky-text: var(--wk-ink);
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(300px, 52vw, 480px);
+  border-radius: 28px;
+  background: linear-gradient(180deg, var(--sky-a), var(--sky-b));
+  color: var(--sky-text);
+  isolation: isolate;
+}
+.light-day .weekend-sky {
+  --sky-a: #d6e9ea;
+  --sky-b: #f8efda;
+  --sun: #ffeeb8;
+}
+.light-golden .weekend-sky {
+  --sky-a: #f7d9a0;
+  --sky-b: #ec9f7e;
+  --sea: color-mix(in srgb, var(--wk-accent) 84%, #f3b48a);
+  --sun: #ffe7a8;
+  --scene-ink: #4a2e28;
+  --sky-text: #3c2420;
+}
+.light-dusk .weekend-sky {
+  --sky-a: #f3b77f;
+  --sky-b: #9d5c74;
+  --sea: color-mix(in srgb, var(--wk-accent) 70%, #3a2a44);
+  --sun: #ffc888;
+  --scene-ink: #fff3e2;
+  --sky-text: #fff6ea;
+}
+.light-night .weekend-sky {
+  --sky-a: #2b3150;
+  --sky-b: #57456a;
+  --sea: #1d2338;
+  --sun: #f6ecd2;
+  --scene-ink: #f6ecd8;
+  --sky-text: #f6ecd8;
+}
+.weekend-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.scene-sun {
+  fill: var(--sun);
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--sun) 80%, transparent));
+}
+.scene-sea {
+  fill: var(--sea);
+}
+.scene-ink path,
+path.scene-ink {
+  stroke: var(--scene-ink);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  stroke-dasharray: 700;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 2.2s cubic-bezier(0.6, 0, 0.2, 1) 0.2s;
+}
+.scene-wave {
+  opacity: 0.55;
+}
+.scene-horizon {
+  opacity: 0.4;
+}
+.scene-ink .scene-bloom,
+.scene-ink .scene-citrus {
+  fill: color-mix(in srgb, #f4b2b6 70%, transparent);
+}
+.scene-cup .scene-citrus {
+  fill: color-mix(in srgb, #f7c66b 60%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .weekend-moment:not(.is-drawn) .scene-ink path,
+  .weekend-moment:not(.is-drawn) path.scene-ink {
+    stroke-dashoffset: 700;
+  }
+  .scene-steam {
+    animation: weekend-steam 4s ease-in-out infinite;
+  }
+  .scene-spark {
+    animation: weekend-spark 2.6s ease-in-out infinite;
+  }
+}
+@keyframes weekend-steam {
+  50% {
+    transform: translateY(-4px);
+    opacity: 0.6;
+  }
+}
+@keyframes weekend-spark {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.weekend-light {
+  position: absolute;
+  top: 20px;
+  left: 22px;
+  margin: 0;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.5);
+  backdrop-filter: blur(6px);
+  font-family: var(--guest-display, serif);
+  font-style: italic;
+  font-size: 16px;
+}
+.light-dusk .weekend-light,
+.light-night .weekend-light {
+  background: rgb(40 20 30 / 0.18);
+}
+.weekend-time {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 18px;
+  display: grid;
+  gap: 2px;
+  color: #fff;
+  text-shadow: 0 2px 18px rgb(0 0 0 / 0.18);
+}
+.light-morning .weekend-time,
+.light-day .weekend-time {
+  color: color-mix(in srgb, var(--wk-ink) 92%, var(--wk-accent));
+  text-shadow: none;
+}
+.weekend-day {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.weekend-day:empty {
+  display: none;
+}
+.weekend-clock {
+  font-family: var(--guest-display, serif);
+  font-size: clamp(68px, 13vw, 128px);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+.weekend-clock small {
+  margin-left: 0.12em;
+  font-size: 0.32em;
+  font-style: italic;
+  letter-spacing: 0;
+}
+
+.weekend-detail h3 {
+  margin: 0;
+  font-family: var(--guest-display, serif);
+  font-weight: 400;
+  font-size: clamp(40px, 5.6vw, 68px);
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+.weekend-description {
+  max-width: 40ch;
+  margin: 16px 0 0;
+  font-size: clamp(17px, 1.6vw, 19px);
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--wk-ink) 84%, transparent);
+}
+.weekend-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 28px 0 0;
+}
+@media (max-width: 639px) {
+  .weekend-facts .fact-where,
+  .weekend-facts .weekend-tips {
+    grid-column: 1 / -1;
+  }
+  .weekend-facts .fact-where {
+    order: 3;
+  }
+  .weekend-facts .weekend-tips {
+    order: 4;
+  }
+  .weekend-facts > div {
+    padding: 14px 16px;
+  }
+}
+@media (min-width: 640px) {
+  .weekend-facts > div:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+.weekend-facts > div {
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--wk-soft);
+}
+.weekend-facts dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--wk-accent) 88%, var(--wk-ink));
+}
+.weekend-facts dd {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.45;
+}
+.weekend-facts dd > span {
+  font-size: 15px;
+  color: color-mix(in srgb, var(--wk-ink) 68%, transparent);
+}
+.weekend-tips {
+  background: color-mix(in srgb, #f2b07e 16%, var(--wk-bg)) !important;
+}
+.weekend-tips dt {
+  color: color-mix(in srgb, #b4583c 80%, var(--wk-ink));
+}
+.weekend-tips dd > span {
+  font-size: 16px;
+  color: inherit;
+}
+.weekend-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+@media (max-width: 480px) {
+  .weekend-actions .weekend-button {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .weekend-button,
+  .weekend-glance a {
+    transition: none;
+  }
+}
