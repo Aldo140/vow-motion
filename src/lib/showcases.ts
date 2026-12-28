@@ -26,6 +26,11 @@ export type Showcase = {
   firstHousehold: { name: string; guests: [string, string] };
   note: string;
   media: string;
+  design: {
+    world: "riviera" | "maison" | "notte";
+    opening: "envelope" | "seal";
+    botanical: "cherry-blossom" | "none";
+  };
 };
 
 export const showcases: Record<string, Showcase> = {
@@ -34,6 +39,7 @@ export const showcases: Record<string, Showcase> = {
     studio: "Ever After Unscripted",
     greeting: "Amanda",
     names: "Lucía Navarro & Owen Bell",
+    design: { world: "riviera", opening: "envelope", botanical: "cherry-blossom" },
     date: "2027-03-20",
     rsvpDeadline: "2027-02-19",
     location: "Siesta Key, Florida",
@@ -94,14 +100,14 @@ export async function createShowcaseDemo(showcase: Showcase) {
       names: showcase.names,
       date: showcase.date,
       location: showcase.location,
-      world: "riviera",
+      world: showcase.design.world,
       timezone: showcase.timezone,
     },
     true,
   );
   await transaction(async (c) => {
     await c.query(
-      "UPDATE weddings SET story=$1, rsvp_deadline=$2, settings=$3 WHERE id=$4",
+      "UPDATE weddings SET story=$1, rsvp_deadline=$2, settings=$3, opening=$5 WHERE id=$4",
       [
         showcase.story,
         showcase.rsvpDeadline,
@@ -109,6 +115,7 @@ export async function createShowcaseDemo(showcase: Showcase) {
           story_es: showcase.storyEs,
           identity: { plannerName: showcase.studio, showPlanner: true, accent: "teal" },
           showcase: showcase.key,
+          botanical: showcase.design.botanical,
           showcase_media: {
             opening: showcase.media,
             invitation: showcase.media,
@@ -116,6 +123,7 @@ export async function createShowcaseDemo(showcase: Showcase) {
           },
         }),
         weddingId,
+        showcase.design.opening,
       ],
     );
     await c.query(

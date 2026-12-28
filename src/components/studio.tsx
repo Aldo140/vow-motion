@@ -13,6 +13,18 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { FeedbackButton } from "./studio-pilot";
 import { navigation } from "./studio/navigation";
+import { ShowcaseOverview } from "./studio/showcase-overview";
+
+// A planner showcase keeps the Studio to the pages a planner judges it on.
+const showcaseNav: Record<string, string> = {
+  "": "Overview",
+  rsvps: "RSVPs & meals",
+  guests: "Guest list",
+  seating: "Seating",
+  messages: "Reminders",
+  travel: "Travel & stay",
+  experience: "Invitation design",
+};
 import { PreviewButton, type PanelProps } from "./studio/shared";
 import { useStudioData } from "./studio/use-studio-data";
 import { JourneyNavigation, MomentumObserver } from "./studio/momentum";
@@ -108,8 +120,22 @@ export default function Studio({
       </main>
     );
   const props: PanelProps = { data, refresh, mutate, notify: setToast };
-  const current = navigation.find((n) => n[1] === section)?.[0] || "Overview";
-  const Panel = navigation.find((n) => n[1] === section)?.[3];
+  const showcase = Boolean(data.wedding.settings.showcase);
+  const nav = showcase
+    ? navigation
+        .filter((n) => n[1] in showcaseNav)
+        .map((n) => [showcaseNav[n[1]], n[1], n[2], n[3]] as const)
+        .sort(
+          (a, b) =>
+            Object.keys(showcaseNav).indexOf(a[1]) -
+            Object.keys(showcaseNav).indexOf(b[1]),
+        )
+    : navigation;
+  const current = nav.find((n) => n[1] === section)?.[0] || "Overview";
+  const Panel =
+    showcase && section === ""
+      ? ShowcaseOverview
+      : nav.find((n) => n[1] === section)?.[3];
   return (
     <div className="studio-shell">
       <aside
@@ -147,7 +173,7 @@ export default function Studio({
           <span>{formatDate(data.wedding.date)}</span>
         </div>
         <nav aria-label="Studio navigation">
-          {navigation.map(([name, path, Icon], index) => (
+          {nav.map(([name, path, Icon], index) => (
             <Link
               key={path}
               onClick={() => setMobile(false)}
@@ -155,7 +181,7 @@ export default function Studio({
               href={"/studio/" + path + "?wid=" + weddingId}
               className={
                 (section === path ? "active " : "") +
-                (index === 10 ? "nav-separated" : "")
+                (index === 10 && !showcase ? "nav-separated" : "")
               }
             >
               <Icon size={19} weight={section === path ? "fill" : "regular"} />
@@ -173,9 +199,11 @@ export default function Studio({
               <ShieldCheckIcon size={15} weight="fill" /> Admin dashboard
             </Link>
           )}
-          <button className="new-wedding" onClick={() => setCreate(true)}>
-            <PlusIcon size={16} /> Create another wedding
-          </button>
+          {!showcase && (
+            <button className="new-wedding" onClick={() => setCreate(true)}>
+              <PlusIcon size={16} /> Create another wedding
+            </button>
+          )}
           <div className="account-block">
             <span className="avatar">{data.user.name.slice(0, 1)}</span>
             <div>
@@ -231,7 +259,14 @@ export default function Studio({
             <PreviewButton {...props} />
           </div>
         </header>
-        {data.user.is_demo && (
+        {showcase ? (
+          <div className="demo-banner showcase-banner">
+            <span>Sample wedding. Nothing here is real, so feel free to change anything.</span>
+            <a href={"/for/" + String(data.wedding.settings.showcase)}>
+              See the guest invitation <Arrow diagonal size={14} />
+            </a>
+          </div>
+        ) : data.user.is_demo && (
           <div className="demo-banner">
             <span>You’re in your own demo Studio. Make yourself at home.</span>
             <a href="/start">
@@ -240,8 +275,10 @@ export default function Studio({
           </div>
         )}
         <main id="main" className="studio-main">
-          <JourneyNavigation data={data} section={section} />
-          <MomentumObserver key={data.wedding.id} data={data} section={section} />
+          {!showcase && <JourneyNavigation data={data} section={section} />}
+          {!showcase && (
+            <MomentumObserver key={data.wedding.id} data={data} section={section} />
+          )}
           {error && <Notice error>{error}</Notice>}
           {data.role === "viewer" && (
             <Notice>You have view-only access to this wedding.</Notice>
@@ -256,7 +293,7 @@ export default function Studio({
           )}
         </main>
         <footer className="studio-footer">
-          <FeedbackButton {...props} section={section} />
+          {!showcase && <FeedbackButton {...props} section={section} />}
           <span>Thoughtfully together.</span>
           <span>VOW MOTION STUDIO</span>
         </footer>
