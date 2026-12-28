@@ -1,173 +1,1153 @@
-/* The questions guests would otherwise email. Set as an engraved index rather
-   than a support page: one open at a time, hairlines between. */
-.guest-faqs {
-  max-width: 1100px;
-  margin: auto;
-  padding: clamp(48px, 7vw, 96px) 6%;
-  display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap: clamp(28px, 5vw, 76px);
-  align-items: start;
-  border-top: 1px solid var(--guest-line);
+/* Travel concierge, registry and questions for the guest invitation.
+   A postcard from the place, a drawn map, the practical legs of the trip,
+   then gift tags and the answers guests would otherwise email. */
+
+.gt3,
+.rg3,
+.fq3 {
+  --gt3-paper: oklch(98.6% 0.012 88);
+  --gt3-sand: oklch(92% 0.035 85);
+  --gt3-sea: color-mix(in oklch, var(--guest-accent) 22%, oklch(97% 0.02 200));
+  --gt3-blush: oklch(86% 0.06 30);
+  --gt3-sun: oklch(80% 0.12 60);
+  --gt3-shadow: 0 1px 1px #2a201608, 0 10px 24px -8px #2a201626,
+    0 34px 60px -30px #2a201638;
+  color: var(--guest-ink);
 }
-.faqs-intro h2 {
-  margin: 0 0 12px;
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(28px, 3.6vw, 46px);
-  line-height: 1.14;
-  letter-spacing: -0.02em;
+.gt3-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
-.faqs-intro p {
+
+/* ---------- Travel ---------- */
+.gt3 {
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(72px, 10vw, 140px) clamp(18px, 5vw, 64px) clamp(64px, 8vw, 120px);
+  overflow-x: clip;
+}
+.gt3-head {
+  text-align: center;
+  margin-bottom: clamp(30px, 5vw, 64px);
+}
+.gt3-title {
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+.gt3-greeting {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(24px, 3.4vw, 40px);
+  letter-spacing: -0.01em;
+  color: var(--guest-accent);
+  transform: rotate(-4deg) translateY(0.35em);
+  position: relative;
+  z-index: 2;
+}
+/* The place name in big block letters, each one a window onto the venue. */
+.gt3-letters {
+  position: relative;
+  display: block;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: min(clamp(64px, 15vw, 210px), calc(162vw / var(--gt3-len)));
+  letter-spacing: -0.045em;
+  line-height: 0.86;
+  padding: 0.04em 0.06em 0.08em;
+  color: transparent;
+  background: var(--gt3-photo) center 58% / cover no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 1px color-mix(in oklch, var(--guest-ink) 30%, transparent);
+  white-space: nowrap;
+  filter: drop-shadow(0.035em 0.04em 0 color-mix(in oklch, var(--guest-accent) 75%, black));
+}
+.gt3-lede {
+  margin: clamp(14px, 2vw, 22px) auto 0;
+  font-family: var(--guest-display, var(--serif));
+  font-size: clamp(19px, 2.2vw, 26px);
+  line-height: 1.3;
+  max-width: 28ch;
+}
+
+/* The postcard: a drawn map on the front, a note on the back. */
+.gt3-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--gt3-paper);
+  box-shadow: var(--gt3-shadow);
+  border-radius: 6px;
+  transform: rotate(-1.2deg);
+  max-width: 1060px;
+  margin: 0 auto;
+}
+.gt3-card::after {
+  /* the fold down the middle of a postcard, left as paper not as a rule */
+  content: "";
+  position: absolute;
+  top: 8%;
+  bottom: 8%;
+  left: 50%;
+  width: 18px;
+  margin-left: -9px;
+  background: radial-gradient(closest-side, #2a20160c, transparent);
+  pointer-events: none;
+}
+.gt3-map {
+  margin: 0;
+  padding: clamp(10px, 1.6vw, 18px);
+}
+.gt3-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+.gt3-water {
+  fill: var(--gt3-sea);
+}
+.gt3-meadow {
+  fill: color-mix(in oklch, var(--gt3-sand) 70%, var(--gt3-paper));
+}
+.gt3-waves path,
+.gt3-hills path:not(.gt3-land) {
+  stroke: color-mix(in oklch, var(--guest-accent) 45%, transparent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.gt3-land {
+  fill: var(--gt3-sand);
+  stroke: color-mix(in oklch, var(--guest-ink) 70%, transparent);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.gt3-key {
+  fill: oklch(95% 0.03 86);
+}
+.gt3-sanddots {
+  fill: url(#gt3-sand);
+  opacity: 0.4;
+}
+#gt3-sand circle {
+  fill: var(--guest-ink);
+}
+.gt3-bridge {
+  stroke: var(--guest-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.gt3-palm path,
+.gt3-boat path,
+.gt3-sunset path,
+.gt3-sunset circle {
+  stroke: color-mix(in oklch, var(--guest-ink) 75%, transparent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gt3-boat path:first-child {
+  fill: var(--gt3-paper);
+}
+.gt3-sunset path:first-child,
+.gt3-sunset circle {
+  fill: var(--gt3-sun);
+  fill-opacity: 0.7;
+}
+.gt3-route {
+  stroke: var(--guest-accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 2 9;
+}
+.gt3-route-draw {
+  stroke: white;
+  stroke-width: 14;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 2.4s cubic-bezier(0.55, 0.05, 0.25, 1) 0.5s;
+}
+.gt3[data-in] .gt3-route-draw {
+  stroke-dashoffset: 0;
+}
+.gt3-pin circle {
+  fill: var(--gt3-paper);
+  stroke: var(--guest-ink);
+  stroke-width: 1.8;
+}
+.gt3-pin > path {
+  fill: var(--guest-ink);
+}
+.gt3-dot circle {
+  fill: var(--guest-ink);
+  stroke: var(--gt3-paper);
+  stroke-width: 2.5;
+}
+.gt3-heart path {
+  fill: oklch(64% 0.13 22);
+  stroke: var(--gt3-paper);
+  stroke-width: 2;
+}
+.gt3-pin {
+  transform-box: fill-box;
+  transform-origin: center;
+  scale: 0;
+  transition: scale 0.6s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.gt3[data-in] .gt3-pin {
+  scale: 1;
+}
+.gt3-pin-1 {
+  transition-delay: 0.3s;
+}
+.gt3-pin-2 {
+  transition-delay: 1.4s;
+}
+.gt3-pin-3 {
+  transition-delay: 2.2s;
+}
+.gt3-pin-4 {
+  transition-delay: 2.8s;
+}
+.gt3[data-in] .gt3-heart {
+  animation: gt3-beat 1.6s ease-in-out 3.6s 2;
+}
+@keyframes gt3-beat {
+  50% {
+    scale: 1.25;
+  }
+}
+.gt3-labels text,
+.gt3-chip text,
+.gt3-compass text {
+  fill: var(--guest-ink);
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: 0.02em;
+}
+.gt3-labels .gt3-italic {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 20px;
+  letter-spacing: 0;
+}
+.gt3-labels .gt3-strong {
+  font-size: 25px;
+  fill: oklch(48% 0.13 22);
+}
+.gt3-labels .gt3-small {
+  font-weight: 500;
   font-size: 14px;
-  line-height: 1.7;
-  max-width: 34ch;
-  opacity: 0.85;
+  opacity: 0.75;
 }
-.faqs-crest {
-  margin-bottom: 20px;
+.gt3-labels .gt3-sea {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 40px;
+  fill: color-mix(in oklch, var(--guest-accent) 70%, transparent);
 }
-.faq-list {
+.gt3-chip rect {
+  fill: var(--guest-accent);
+}
+.gt3-chip text {
+  fill: var(--gt3-paper);
+  font-size: 16px;
+}
+.gt3-chip {
+  opacity: 0;
+  transition: opacity 0.5s ease 2s;
+}
+.gt3[data-in] .gt3-chip {
+  opacity: 1;
+}
+.gt3-compass path {
+  fill: var(--gt3-paper);
+  stroke: var(--guest-ink);
+  stroke-width: 1.4;
+}
+.gt3-compass .gt3-compass-n {
+  fill: var(--guest-ink);
+}
+.gt3-compass text {
+  font-size: 14px;
+}
+
+/* The back of the card. */
+.gt3-back {
+  position: relative;
+  padding: clamp(22px, 3.4vw, 48px) clamp(20px, 3.4vw, 48px);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto 1fr auto;
+  gap: 0 20px;
+  align-content: start;
+}
+.gt3-stamp {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  width: clamp(96px, 9vw, 112px);
+  padding: 5px;
+  background: var(--gt3-paper);
+  filter: drop-shadow(0 2px 3px #2a201626);
+  --gt3-perf: radial-gradient(circle 4px at 50% 50%, transparent 96%, #000) 0 0 / 10px 10px round;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, var(--gt3-perf);
+  mask: linear-gradient(#000 0 0) content-box, var(--gt3-perf);
+  transform: rotate(4deg);
+  text-align: center;
+}
+.gt3-stamp svg {
+  display: block;
+  width: 100%;
+}
+.gt3-stamp span {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 0 6px;
+  background: var(--gt3-paper);
+  color: var(--guest-accent);
+}
+.gt3-stamp-sky {
+  fill: color-mix(in oklch, var(--gt3-blush) 60%, var(--gt3-paper));
+}
+.gt3-stamp-sun {
+  fill: var(--gt3-sun);
+}
+.gt3-stamp-sea {
+  fill: color-mix(in oklch, var(--guest-accent) 55%, white);
+}
+.gt3-stamp-sand {
+  fill: var(--gt3-sand);
+}
+.gt3-stamp-ink {
+  stroke: var(--guest-ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gt3-postmark {
+  position: absolute;
+  top: clamp(26px, 3.4vw, 46px);
+  right: clamp(92px, 10vw, 136px);
+  width: 98px;
+  height: 98px;
+  color: color-mix(in oklch, var(--guest-accent) 70%, transparent);
+  transform: rotate(-14deg);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.gt3-postmark svg {
+  position: absolute;
+  inset: 0;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.gt3-postmark span {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.2;
+}
+.gt3-postmark b {
+  display: block;
+  font-size: 11px;
+}
+.gt3-note {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin: clamp(22px, 3vw, 40px) 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(19px, 1.9vw, 24px);
+  line-height: 1.5;
+  max-width: 30ch;
+}
+.gt3-sign {
+  grid-column: 1 / -1;
+  margin: 14px 0 0;
+  font-family: var(--guest-display, var(--serif));
+  font-size: clamp(20px, 2vw, 26px);
+  color: var(--guest-accent);
+}
+.gt3-to {
+  grid-column: 1 / -1;
+  margin-top: clamp(24px, 3vw, 40px);
+  font-style: normal;
+  display: grid;
+  gap: 8px;
+  max-width: 300px;
+  justify-self: end;
+  width: 100%;
+}
+.gt3-to > * {
+  padding-bottom: 6px;
+  background: linear-gradient(
+      color-mix(in oklch, var(--guest-ink) 22%, transparent),
+      color-mix(in oklch, var(--guest-ink) 22%, transparent)
+    )
+    bottom / 100% 1px no-repeat;
+}
+.gt3-to span {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: none;
+  padding: 0;
+  opacity: 0.6;
+}
+.gt3-to b {
+  font-family: var(--guest-display, var(--serif));
+  font-weight: 400;
+  font-size: 22px;
+}
+.gt3-to i {
+  font-style: normal;
+  font-size: 15px;
+}
+
+/* The three legs of the trip, as ticket stubs. */
+.gt3-guide {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(14px, 2vw, 26px);
+  margin-top: clamp(48px, 7vw, 96px);
+}
+.gt3-leg {
+  position: relative;
+  background: var(--gt3-paper);
+  border-radius: 18px;
+  padding: 30px clamp(20px, 2.4vw, 30px) 26px;
+  box-shadow: 0 1px 1px #2a201608, 0 12px 30px -18px #2a201640;
+  opacity: 0;
+  translate: 0 26px;
+  transition: opacity 0.8s ease, translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.gt3-leg:nth-child(2) {
+  transition-delay: 0.12s;
+}
+.gt3-leg:nth-child(3) {
+  transition-delay: 0.24s;
+}
+.gt3[data-in] .gt3-leg {
+  opacity: 1;
+  translate: 0 0;
+}
+.gt3-leg-mark {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: color-mix(in oklch, var(--guest-accent) 12%, var(--gt3-paper));
+  margin-bottom: 16px;
+}
+.gt3-leg-mark svg,
+.gt3-tip-art svg {
+  width: 32px;
+  stroke: var(--guest-accent);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gt3-leg h3 {
+  font-family: var(--guest-display, var(--serif));
+  font-size: clamp(26px, 2.6vw, 32px);
+  line-height: 1.1;
+  margin: 0 0 16px;
+}
+.gt3-leg h4 {
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+.gt3-leg p,
+.gt3-extras p {
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 0;
+}
+.gt3-muted {
+  opacity: 0.7;
+}
+.gt3-detail + .gt3-detail,
+.gt3-detail + .gt3-areas,
+.gt3-airports + .gt3-detail,
+.gt3-day + .gt3-detail {
+  margin-top: 18px;
+}
+.gt3-airports {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--guest-line);
+  display: grid;
+  gap: 10px;
 }
-.faq-list > li {
-  border-bottom: 1px solid var(--guest-line);
-}
-.faq-list summary {
-  display: flex;
+.gt3-airports li {
+  display: grid;
+  grid-template-columns: 62px 1fr auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 20px 2px;
-  cursor: pointer;
+  gap: 12px;
+  padding: 10px 14px 10px 10px;
+  border-radius: 12px;
+  background: color-mix(in oklch, var(--gt3-sand) 55%, var(--gt3-paper));
+}
+.gt3-airports li:first-child {
+  background: color-mix(in oklch, var(--guest-accent) 14%, var(--gt3-paper));
+}
+.gt3-airports b {
+  font-family: var(--sans);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: var(--guest-accent);
+}
+.gt3-airports span {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.gt3-airports small {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.72;
+}
+.gt3-airports em {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.gt3-areas {
   list-style: none;
-  font-family: var(--serif);
-  font-size: clamp(17px, 1.9vw, 21px);
-  line-height: 1.35;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
 }
-.faq-list summary::-webkit-details-marker {
-  display: none;
+.gt3-areas h4 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
 }
-.faq-list summary:focus-visible {
+.gt3-areas small {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--guest-accent);
+}
+.gt3-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 11px 18px;
+  min-height: 44px;
+  border-radius: 999px;
+  background: var(--guest-ink);
+  color: var(--gt3-paper);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease, translate 0.2s ease;
+}
+.gt3-link:hover {
+  background: var(--guest-accent);
+  translate: 0 -1px;
+}
+.gt3-link:focus-visible,
+.rg3-tag:focus-visible,
+.fq3 button:focus-visible,
+.fq3 summary:focus-visible {
   outline: 2px solid var(--guest-accent);
   outline-offset: 3px;
 }
-/* A drawn cross that becomes a minus when the answer is showing. */
-.faq-list summary > i {
-  position: relative;
-  flex-shrink: 0;
-  width: 15px;
-  height: 15px;
+.gt3-day {
+  font-size: 15px;
 }
-.faq-list summary > i::before,
-.faq-list summary > i::after {
-  content: "";
-  position: absolute;
-  inset: 50% 0 auto;
-  height: 1px;
-  background: var(--guest-accent);
-  transition: transform 0.3s var(--ease);
+.gt3-weather {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 20px 0 0;
+  padding: 14px 10px;
+  border-radius: 14px;
+  background: linear-gradient(
+    160deg,
+    color-mix(in oklch, var(--gt3-blush) 45%, var(--gt3-paper)),
+    color-mix(in oklch, var(--gt3-sun) 30%, var(--gt3-paper))
+  );
+  text-align: center;
 }
-.faq-list summary > i::after {
-  transform: rotate(90deg);
+.gt3-weather dt {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.7;
 }
-.faq-list details[open] summary > i::after {
-  transform: rotate(0deg);
+.gt3-weather dd {
+  margin: 4px 0 0;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 19px;
+  white-space: nowrap;
 }
-.faq-list details > p {
+.gt3-extras {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+.gt3-extras article {
+  background: var(--gt3-paper);
+  border-radius: 18px;
+  padding: 24px;
+}
+.gt3-extras h3 {
+  font-family: var(--guest-display, var(--serif));
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+/* Local tips as a fan of small postcards. */
+.gt3-tips {
+  margin-top: clamp(56px, 8vw, 110px);
+}
+.gt3-tips-title {
+  font-family: var(--guest-display, var(--serif));
+  font-size: clamp(28px, 3.6vw, 44px);
+  text-align: center;
+  margin: 0 0 clamp(22px, 3vw, 40px);
+}
+.gt3-tips ul {
+  list-style: none;
   margin: 0;
-  padding: 0 2px 24px;
-  max-width: 56ch;
-  font-size: 14px;
-  line-height: 1.75;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+.gt3-tips li {
+  --gt3-tilt: calc((var(--gt3-i) - 2) * 1.4deg);
+  background: var(--gt3-paper);
+  border-radius: 6px;
+  padding: 22px 20px 24px;
+  box-shadow: 0 1px 1px #2a201608, 0 14px 26px -16px #2a201644;
+  transform: rotate(var(--gt3-tilt));
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s ease;
+}
+.gt3-tips li:nth-child(odd) {
+  --gt3-tilt: calc((var(--gt3-i) - 2) * -1.2deg);
+}
+@media (hover: hover) {
+  .gt3-tips li:hover {
+    transform: rotate(0deg) translateY(-6px);
+    box-shadow: 0 1px 1px #2a201608, 0 22px 36px -18px #2a201655;
+  }
+}
+.gt3-tip-art {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  margin-bottom: 14px;
+  background: color-mix(in oklch, var(--gt3-blush) 38%, var(--gt3-paper));
+}
+.gt3-tips li:nth-child(even) .gt3-tip-art {
+  background: color-mix(in oklch, var(--guest-accent) 13%, var(--gt3-paper));
+}
+.gt3-tip-art svg {
+  width: 36px;
+}
+.gt3-tips h4 {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.2;
+  margin: 0 0 8px;
+}
+.gt3-tips p {
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ---------- Registry ---------- */
+.rg3 {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: clamp(72px, 9vw, 130px) clamp(18px, 5vw, 64px);
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(32px, 6vw, 90px);
+  align-items: center;
+}
+.rg3-intro {
+  position: relative;
+}
+.rg3-blossom.cherry-mark {
+  width: 70px;
+  margin-bottom: 10px;
+  transform: rotate(-12deg);
+}
+.rg3-intro h2 {
+  font-family: var(--guest-display, var(--serif));
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  margin: 0 0 18px;
+}
+.rg3-intro p {
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 38ch;
+  margin: 0;
+}
+.rg3-intro .rg3-aside {
+  margin-top: 18px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: color-mix(in oklch, var(--guest-accent) 10%, transparent);
+  font-size: 15px;
+}
+.rg3-tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: clamp(16px, 2vw, 26px);
+}
+.rg3-tags li {
+  opacity: 0;
+  translate: 0 -24px;
+  rotate: calc(-4deg + var(--rg3-i) * 7deg);
+  transform-origin: 50% 0;
+  transition: opacity 0.6s ease calc(var(--rg3-i) * 0.15s),
+    translate 0.9s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--rg3-i) * 0.15s),
+    rotate 1.4s cubic-bezier(0.3, 1.6, 0.4, 1) calc(var(--rg3-i) * 0.15s);
+}
+.rg3-tags li {
+  filter: drop-shadow(0 12px 18px #2a201624) drop-shadow(0 1px 1px #2a201612);
+}
+.rg3[data-in] .rg3-tags li {
+  opacity: 1;
+  translate: 0 0;
+  rotate: calc(-1.5deg + var(--rg3-i) * 3deg);
+}
+.rg3-tag {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 46px 26px 24px;
+  background: var(--gt3-paper);
+  color: inherit;
+  text-decoration: none;
+  border-radius: 10px 10px 18px 18px;
+  clip-path: polygon(22% 0, 78% 0, 100% 12%, 100% 100%, 0 100%, 0 12%);
+  transition: translate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.rg3-tag:hover {
+  translate: 0 -5px;
+}
+.rg3-eyelet {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: var(--guest-bg);
+  box-shadow: inset 0 0 0 3px color-mix(in oklch, var(--guest-accent) 45%, var(--gt3-paper));
+}
+.rg3-art {
+  display: grid;
+  place-items: center;
+  height: 92px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  background: color-mix(in oklch, var(--gt3-blush) 32%, var(--gt3-paper));
+}
+.rg3-tags li:nth-child(even) .rg3-art {
+  background: color-mix(in oklch, var(--guest-accent) 11%, var(--gt3-paper));
+}
+.rg3-art svg {
+  width: 84px;
+  stroke: var(--guest-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rg3-name {
+  font-family: var(--guest-display, var(--serif));
+  font-size: 25px;
+  line-height: 1.15;
+}
+.rg3-line {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.6;
   opacity: 0.85;
 }
-@media (prefers-reduced-motion: reduce) {
-  .faq-list summary > i::before,
-  .faq-list summary > i::after {
-    transition: none;
+.rg3-open {
+  margin-top: auto;
+  padding-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--guest-accent);
+}
+
+/* ---------- Questions ---------- */
+.fq3 {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: clamp(64px, 8vw, 120px) clamp(18px, 5vw, 64px);
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: clamp(28px, 6vw, 90px);
+  align-items: start;
+}
+.fq3:focus {
+  outline: none;
+}
+.fq3-intro {
+  position: sticky;
+  top: 90px;
+}
+.fq3-intro h2 {
+  font-family: var(--guest-display, var(--serif));
+  font-size: clamp(40px, 5.4vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+}
+.fq3-intro p {
+  font-size: 16px;
+  line-height: 1.65;
+  max-width: 32ch;
+  margin: 0;
+}
+.fq3-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 26px;
+}
+.fq3-topics button {
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1.5px solid color-mix(in oklch, var(--guest-ink) 22%, transparent);
+  background: transparent;
+  color: inherit;
+  font: 600 14px/1 var(--sans);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.fq3-topics button:hover {
+  border-color: var(--guest-ink);
+}
+.fq3-topics button[aria-pressed="true"] {
+  background: var(--guest-ink);
+  border-color: var(--guest-ink);
+  color: var(--gt3-paper);
+}
+.fq3-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.fq3-list li {
+  animation: fq3-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes fq3-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+.fq3-list details {
+  background: var(--gt3-paper);
+  border-radius: 18px;
+  box-shadow: 0 1px 1px #2a201608, 0 8px 20px -16px #2a201640;
+  transition: box-shadow 0.3s ease;
+}
+.fq3-list details[open] {
+  box-shadow: 0 1px 1px #2a201608, 0 18px 34px -20px #2a201650;
+}
+.fq3-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 64px;
+  padding: 18px 22px;
+  cursor: pointer;
+  list-style: none;
+  border-radius: 18px;
+  font-family: var(--serif);
+  font-size: clamp(18px, 1.9vw, 21px);
+  line-height: 1.3;
+}
+.fq3-list summary::-webkit-details-marker {
+  display: none;
+}
+/* A drawn cross that turns into a minus as the answer opens. */
+.fq3-list summary > i {
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: color-mix(in oklch, var(--guest-accent) 12%, var(--gt3-paper));
+  transition: background 0.25s ease, rotate 0.35s ease;
+}
+.fq3-list summary > i::before,
+.fq3-list summary > i::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 2px;
+  margin: -1px 0 0 -6px;
+  border-radius: 2px;
+  background: var(--guest-accent);
+  transition: rotate 0.35s ease, background 0.25s ease;
+}
+.fq3-list summary > i::after {
+  rotate: 90deg;
+}
+.fq3-list details[open] summary > i {
+  background: var(--guest-accent);
+  rotate: 180deg;
+}
+.fq3-list details[open] summary > i::before,
+.fq3-list details[open] summary > i::after {
+  background: var(--gt3-paper);
+}
+.fq3-list details[open] summary > i::after {
+  rotate: 0deg;
+}
+.fq3-answer {
+  padding: 0 22px 22px;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 62ch;
+}
+.fq3-answer p {
+  margin: 0;
+}
+.fq3-list details::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition: block-size 0.35s ease, content-visibility 0.35s allow-discrete;
+}
+.fq3-list details[open]::details-content {
+  block-size: auto;
+}
+@supports (interpolate-size: allow-keywords) {
+  .fq3 {
+    interpolate-size: allow-keywords;
+  }
+}
+.fq3-dress {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.fq3-dress li {
+  display: grid;
+  grid-template-columns: minmax(120px, auto) 1fr;
+  gap: 4px 16px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: color-mix(in oklch, var(--gt3-sand) 50%, var(--gt3-paper));
+}
+.fq3-dress b {
+  font-weight: 700;
+}
+.fq3-ask {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 18px 22px;
+  border-radius: 18px;
+  background: var(--guest-ink);
+  color: var(--gt3-paper);
+}
+.fq3-ask p {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 19px;
+}
+.fq3-ask button {
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--gt3-paper);
+  color: var(--guest-ink);
+  font: 700 14px/1 var(--sans);
+  cursor: pointer;
+}
+
+/* The dark world reads paper as night. */
+.world-notte .gt3,
+.world-notte .rg3,
+.world-notte .fq3 {
+  --gt3-paper: oklch(26% 0.012 80);
+  --gt3-sand: oklch(33% 0.02 80);
+  --gt3-sea: oklch(30% 0.03 230);
+}
+
+/* ---------- Tablet & phone ---------- */
+@media (max-width: 1080px) {
+  .gt3-tips ul {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 14px;
+    margin: 0 calc(-1 * clamp(18px, 5vw, 64px));
+    padding: 12px clamp(18px, 5vw, 64px) 26px;
+    scrollbar-width: none;
+  }
+  .gt3-tips ul::-webkit-scrollbar {
+    display: none;
+  }
+  .gt3-tips li {
+    flex: 0 0 min(76vw, 280px);
+    scroll-snap-align: center;
   }
 }
 @media (max-width: 900px) {
-  .guest-faqs {
-    grid-template-columns: minmax(0, 1fr);
+  .gt3-guide {
+    grid-template-columns: 1fr;
+  }
+  .rg3,
+  .fq3 {
+    grid-template-columns: 1fr;
+  }
+  .fq3-intro {
+    position: static;
+  }
+}
+@media (max-width: 760px) {
+  .gt3-card {
+    grid-template-columns: 1fr;
+    transform: rotate(-1deg);
+  }
+  .gt3-card::after {
+    display: none;
+  }
+  .gt3-map {
+    padding: 10px 10px 0;
+  }
+  .gt3-back {
+    padding: 24px 22px 28px;
+  }
+  .gt3-postmark {
+    width: 84px;
+    height: 84px;
+    top: 26px;
+    right: 96px;
+  }
+  .gt3-to {
+    justify-self: stretch;
+    max-width: none;
+  }
+  .gt3-airports li {
+    grid-template-columns: 54px 1fr auto;
+    gap: 10px;
+  }
+  .gt3-letters {
+    white-space: normal;
+    font-size: min(30vw, calc(150vw / var(--gt3-word)));
+    line-height: 0.84;
+  }
+  .gt3-word {
+    display: block;
+  }
+  .rg3-art {
+    height: 76px;
+  }
+  .fq3-topics {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 22px calc(-1 * clamp(18px, 5vw, 64px)) 0;
+    padding: 2px clamp(18px, 5vw, 64px) 6px;
+    scrollbar-width: none;
+  }
+  .fq3-topics button {
+    flex: none;
+  }
+  .fq3-list summary {
+    padding: 16px 18px;
+  }
+  .fq3-answer {
+    padding: 0 18px 20px;
+  }
+  .fq3-dress li {
+    grid-template-columns: 1fr;
   }
 }
 
-/* Choosing them in the Studio */
-.faq-studio {
-  margin-top: 46px;
-}
-.faq-studio-intro h2 {
-  margin: 0 0 8px;
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(22px, 2.4vw, 30px);
-}
-.faq-studio-list {
-  list-style: none;
-  margin: 22px 0 0;
-  padding: 0;
-  border-top: 1px solid var(--line);
-}
-.faq-studio-list > li {
-  display: flex;
-  align-items: start;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--line);
-}
-.faq-studio-list h3 {
-  margin: 0 0 5px;
-  font-size: 15px;
-  font-weight: 600;
-}
-.faq-studio-list p {
-  margin: 0;
-  max-width: 70ch;
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--muted);
-}
-.faq-studio-actions {
-  display: flex;
-  gap: 4px;
-  flex-shrink: 0;
-}
-.faq-starters {
-  margin-top: 24px;
-}
-.faq-starters > span {
-  display: block;
-  margin-bottom: 12px;
-  font-size: 10px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.faq-starters > div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-}
-.faq-starter {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 9px 14px;
-  font-size: 13px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  transition: border-color 0.2s var(--ease);
-}
-.faq-starter:hover {
-  border-color: var(--olive);
-}
-.faq-starter-blank {
-  border-style: dashed;
+@media (prefers-reduced-motion: reduce) {
+  .gt3 *,
+  .rg3 *,
+  .fq3 * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .gt3-route-draw {
+    stroke-dashoffset: 0;
+  }
+  .gt3-pin {
+    scale: 1;
+  }
+  .gt3-chip,
+  .gt3-leg,
+  .rg3-tags li {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
