@@ -25,7 +25,9 @@ export type Showcase = {
   tables: string[];
   firstHousehold: { name: string; guests: [string, string] };
   note: string;
-  media: string;
+  // Hand-painted illustrations that ship with the site, one per photo
+  // placement, so the demo never shows a real couple or a stock photo.
+  media: Record<"opening" | "invitation" | "story" | "venue" | "details", string>;
   design: {
     world: "riviera" | "maison" | "notte";
     opening: "envelope" | "seal";
@@ -78,7 +80,18 @@ export const showcases: Record<string, Showcase> = {
     tables: ["Sand Dollar", "Heron", "Sea Oat"],
     firstHousehold: { name: "Navarro household", guests: ["Elena Navarro", "Marco Navarro"] },
     note: "We cannot wait to see you on the sand. Please let us know your plans by the RSVP deadline.",
-    media: "/images/showcase/gulf-coast.webp",
+    media: {
+      // Welcome drinks under string lights, behind the sealed envelope.
+      opening: "/images/showcase/sunset-pavilion.webp",
+      // The blossom-garlanded arch on the sand at golden hour.
+      invitation: "/images/showcase/ceremony-arch.webp",
+      // Two paddleboards on a sandbar, a portrait for the story polaroid.
+      story: "/images/showcase/paddleboards-sandbar.webp",
+      // A Siesta Key postcard: lifeguard tower, quartz sand, the Gulf.
+      venue: "/images/showcase/siesta-key-beach.webp",
+      // A place setting with citrus and cherry blossom.
+      details: "/images/showcase/reception-table.webp",
+    },
   },
 };
 
@@ -116,11 +129,7 @@ export async function createShowcaseDemo(showcase: Showcase) {
           identity: { plannerName: showcase.studio, showPlanner: true, accent: "teal" },
           showcase: showcase.key,
           botanical: showcase.design.botanical,
-          showcase_media: {
-            opening: showcase.media,
-            invitation: showcase.media,
-            venue: showcase.media,
-          },
+          showcase_media: showcase.media,
         }),
         weddingId,
         showcase.design.opening,
