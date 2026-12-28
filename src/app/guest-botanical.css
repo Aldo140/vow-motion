@@ -1,46 +1,95 @@
-/* Authored specimens, with paper/branch/photo depth. No ambient particle loop. */
+/* Authored specimens, with paper/branch/photo depth. Gouache wash, pencil line. */
 .cherry-branch,
 .cherry-mark,
-.cherry-petals {
-  --blossom-light: #faf0e9;
+.cherry-petals,
+.cherry-drift {
+  --blossom-light: #fdf6f1;
   --blossom-shade: #ebc7bd;
-  --blossom-ink: #967061;
-  --blossom-wood: #665747;
+  --blossom-blush: #f0b9c0;
+  --blossom-heart: #d97c8f;
+  --blossom-ink: #8a5f55;
+  --blossom-wood: #5b4a3d;
+  --blossom-leaf: #8c8a52;
   pointer-events: none;
 }
-.blossom-petal {
-  fill: var(--blossom-light);
-  stroke: #b48e8070;
-  stroke-width: 0.75;
+.ink-stop-heart {
+  stop-color: var(--blossom-heart);
+  stop-opacity: 0.95;
 }
-.blossom-petal-1 {
-  fill: #f5e3dc;
+.ink-stop-blush {
+  stop-color: var(--blossom-blush);
+}
+.ink-stop-light {
+  stop-color: var(--blossom-light);
+}
+.ink-stop-edge {
+  stop-color: var(--blossom-light);
+  stop-opacity: 0.92;
+}
+.ink-stop-bud-base {
+  stop-color: var(--blossom-heart);
+}
+.ink-stop-bud-tip {
+  stop-color: var(--blossom-blush);
+}
+.ink-stop-leaf-a {
+  stop-color: #a4733f;
+}
+.ink-stop-leaf-b {
+  stop-color: var(--blossom-leaf);
+}
+.cherry-ink-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.blossom-petal {
+  stroke: color-mix(in srgb, var(--blossom-ink) 55%, transparent);
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+}
+.blossom-sketch {
+  fill: none;
+  stroke: var(--blossom-ink);
+  stroke-width: 0.5;
+  stroke-linecap: round;
+  opacity: 0.38;
 }
 .blossom-vein {
   stroke: var(--blossom-ink);
-  stroke-width: 0.55;
-  opacity: 0.27;
+  stroke-width: 0.5;
+  stroke-linecap: round;
+  opacity: 0.28;
   fill: none;
 }
+.blossom-calyx {
+  fill: #a3535e;
+  opacity: 0.85;
+}
+.blossom-eye {
+  fill: var(--blossom-heart);
+  opacity: 0.38;
+}
 .blossom-bud {
-  fill: var(--blossom-shade);
   stroke: var(--blossom-ink);
-  stroke-width: 0.65;
+  stroke-width: 0.6;
 }
 .blossom-stamens {
-  stroke: #a78964;
-  stroke-width: 0.8;
+  stroke: #a26e5c;
+  stroke-width: 0.7;
 }
 .blossom-stamens circle {
-  fill: #b89866;
-  stroke: none;
+  fill: #c69a4e;
+  stroke: #8d6431;
+  stroke-width: 0.3;
 }
 .blossom-heart {
-  fill: #c79a88;
+  fill: #b2566a;
 }
 .cherry-wood {
   stroke: var(--blossom-wood);
-  stroke-width: 1.7;
+  stroke-width: 2.1;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -48,13 +97,38 @@
   fill: var(--blossom-wood);
   stroke-width: 0;
 }
+.cherry-trunk-light {
+  stroke: #9b8471;
+  stroke-width: 0.9;
+  opacity: 0.55;
+}
+.cherry-limb-sketch {
+  stroke: var(--blossom-wood);
+}
 .cherry-twig {
   stroke-width: 0.85;
 }
+.cherry-pedicel {
+  stroke: #7d5a48;
+  stroke-width: 0.7;
+}
 .cherry-bark {
-  stroke: #ad9680;
-  stroke-width: 1;
-  opacity: 0.65;
+  stroke: #c3ad97;
+  stroke-width: 1.1;
+  opacity: 0.75;
+}
+.cherry-knot {
+  fill: #3f332a;
+  stroke: #9b8471;
+  stroke-width: 0.6;
+}
+.cherry-young-leaf {
+  stroke: #6a5a33;
+  stroke-width: 0.5;
+  opacity: 0.92;
+}
+.leaf-vein {
+  opacity: 0.4;
 }
 .cherry-specimen-stem {
   stroke: var(--blossom-wood);
@@ -311,10 +385,10 @@
 }
 @media (max-width: 768px) {
   .blossom-invitation .invitation-bough {
-    width: 62%;
-    right: -26%;
-    top: -20%;
-    transform: rotate(-2deg);
+    width: 70%;
+    right: -25%;
+    top: -7%;
+    transform: rotate(6deg);
     z-index: 4;
   }
   .letter-blossom-imprint {
@@ -444,5 +518,86 @@
   }
   .reply-blossom {
     transform: rotate(-17deg);
+  }
+}
+
+/* ---------- Petals on a breeze ----------
+   Each lane falls the full height of its scene; the petal inside sways on
+   its own beat and turns over in three dimensions as it goes. */
+.cherry-drift {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  perspective: 600px;
+}
+.drift-lane {
+  position: absolute;
+  top: 0;
+  left: var(--left);
+  width: var(--size);
+  height: 100%;
+  animation: drift-fall var(--fall) linear var(--delay) infinite;
+  will-change: transform;
+}
+.drift-petal {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: calc(var(--size) * -1.6);
+  animation:
+    drift-sway calc(var(--fall) / 3.2) ease-in-out var(--delay) infinite alternate,
+    drift-flutter calc(var(--fall) / 4.5) linear var(--delay) infinite;
+  filter: drop-shadow(1px 3px 2px #2a161226);
+}
+.drift-depth-0 .drift-petal {
+  opacity: 0.6;
+  filter: blur(0.4px);
+}
+.drift-depth-2 .drift-petal {
+  opacity: 0.85;
+  filter: blur(2.2px);
+}
+@keyframes drift-fall {
+  from {
+    transform: translate3d(0, -4%, 0);
+  }
+  to {
+    transform: translate3d(calc(var(--sway) * -1.6), 104%, 0);
+  }
+}
+@keyframes drift-sway {
+  from {
+    translate: calc(var(--sway) * -0.5) 0;
+  }
+  to {
+    translate: calc(var(--sway) * 0.5) 0;
+  }
+}
+@keyframes drift-flutter {
+  from {
+    transform: rotateZ(calc(var(--spin) * 0deg)) rotateX(10deg) rotateY(0deg);
+  }
+  50% {
+    transform: rotateZ(calc(var(--spin) * 180deg)) rotateX(70deg) rotateY(160deg);
+  }
+  to {
+    transform: rotateZ(calc(var(--spin) * 360deg)) rotateX(10deg) rotateY(360deg);
+  }
+}
+/* The arrival shower falls once, across the invitation, and is gone. */
+.cherry-drift.arrival-shower {
+  position: fixed;
+  z-index: 40;
+}
+.arrival-shower .drift-lane {
+  animation: drift-fall calc(var(--fall) * 0.42) cubic-bezier(0.3, 0.1, 0.6, 1)
+    calc(var(--order) * 0.11s) 1 both;
+}
+.arrival-shower .drift-petal {
+  animation-delay: 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cherry-drift {
+    display: none;
   }
 }

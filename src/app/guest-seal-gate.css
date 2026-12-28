@@ -224,3 +224,23 @@
     font-size: 19px;
   }
 }
+
+/* The seal is cast in two halves so it can crack; the halves carry the
+   colour, the container only places them. */
+.seal-wax.wax-seal {
+  position: relative;
+  display: block;
+  background: none;
+  box-shadow: none;
+}
+.world-modernist .seal-wax .wax-half,
+.world-modernist .seal-wax .wax-pool {
+  border-radius: 0;
+}
+.sealed-opening .seal-envelope {
+  z-index: 3;
+}
+.sealed-opening .seal-instruction {
+  font-size: 11px;
+  opacity: 0.85;
+}
