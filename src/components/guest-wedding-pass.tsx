@@ -6,6 +6,7 @@ import type { GuestData } from "@/lib/types";
 import { isPlaceholderGuestName } from "@/lib/momentum";
 import { eventTime, formatDate } from "@/lib/worlds";
 import { Arrow, Modal } from "./ui";
+import GuestTableFinder from "./guest-table-finder";
 
 export default function GuestWeddingPass({
   data,
@@ -76,6 +77,7 @@ export default function GuestWeddingPass({
               </span>
             </div>
           ))}
+          <GuestTableFinder data={data} locale={locale} variant="pass" />
         </div>
         <div className="day-pass-itinerary">
           <h3>

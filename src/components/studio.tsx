@@ -17,7 +17,7 @@ import { ShowcaseOverview } from "./studio/showcase-overview";
 
 // A planner showcase keeps the Studio to the pages a planner judges it on.
 const showcaseNav: Record<string, string> = {
-  "": "Overview",
+  "": "At a glance",
   rsvps: "RSVPs & meals",
   guests: "Guest list",
   seating: "Seating",
@@ -131,13 +131,14 @@ export default function Studio({
             Object.keys(showcaseNav).indexOf(b[1]),
         )
     : navigation;
-  const current = nav.find((n) => n[1] === section)?.[0] || "Overview";
+  const current =
+    nav.find((n) => n[1] === section)?.[0] || (showcase ? "At a glance" : "Overview");
   const Panel =
     showcase && section === ""
       ? ShowcaseOverview
       : nav.find((n) => n[1] === section)?.[3];
   return (
-    <div className="studio-shell">
+    <div className={"studio-shell" + (showcase ? " is-showcase" : "")}>
       <aside
         ref={sidebar}
         inert={smallScreen && !mobile}
@@ -260,12 +261,14 @@ export default function Studio({
           </div>
         </header>
         {showcase ? (
+          section !== "" && (
           <div className="demo-banner showcase-banner">
             <span>Sample wedding. Nothing here is real, so feel free to change anything.</span>
             <a href={"/for/" + String(data.wedding.settings.showcase)}>
               See the guest invitation <Arrow diagonal size={14} />
             </a>
           </div>
+          )
         ) : data.user.is_demo && (
           <div className="demo-banner">
             <span>You’re in your own demo Studio. Make yourself at home.</span>

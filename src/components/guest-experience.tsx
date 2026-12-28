@@ -2,28 +2,30 @@
 import { identityStyle, weddingIdentity } from "@/lib/identity";
 import type { GuestData } from "@/lib/types";
 import { weddingBotanical } from "@/lib/wedding-design";
-import { eventTime, formatDate, getWorld } from "@/lib/worlds";
-import { guestFirstNamesLine } from "@/lib/guest-display";
-import { momentIcon } from "@/lib/moment-icon";
+import { formatDate, getWorld } from "@/lib/worlds";
 import { useGSAP } from "@gsap/react";
 import { CalendarBlankIcon } from "@phosphor-icons/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CherryBlossomMark } from "./guest-botanical";
 import GuestCountdown from "./guest-countdown";
-import GuestCrest from "./guest-crest";
-import WeddingPhoto, { WeddingMediaProvider } from "./wedding-photo";
+import { WeddingMediaProvider } from "./wedding-photo";
 import GuestInvitationGate from "./guest-invitation-gate";
 import GuestInvitationHero from "./guest-invitation-hero";
 import GuestMemoryAlbum from "./guest-memory-album";
 import GuestNavigation from "./guest-navigation";
+import GuestProgrammeV3 from "./guest-programme-v3";
+import GuestQuestions from "./guest-questions-v3";
+import GuestRegistry from "./guest-registry-v3";
+import GuestTravel from "./guest-travel-v3";
 import GuestReplyCard from "./guest-reply-card";
 import GuestRequests from "./guest-requests";
 import GuestSealGate from "./guest-seal-gate";
 import GuestSimpleView from "./guest-simple-view";
+import GuestStoryV3 from "./guest-story-v3";
 import GuestWeddingPass from "./guest-wedding-pass";
+import GuestTableFinder from "./guest-table-finder";
 import { ContactModal } from "./guest/contact-modal";
 import { copy } from "./guest/copy";
 import { RsvpModal } from "./guest/rsvp-modal";
@@ -238,35 +240,6 @@ export default function GuestExperience({ initial }: { initial: GuestData }) {
               scrub: 1,
             },
           });
-          // The crest draws itself the first time the order of the day arrives.
-          ScrollTrigger.create({
-            trigger: ".programme-crest",
-            start: "top 85%",
-            once: true,
-            onEnter: (self) => self.trigger?.classList.add("crest-drawn"),
-          });
-          gsap.from(".order-moment", {
-            y: 18,
-            opacity: 0,
-            duration: 0.65,
-            stagger: 0.07,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: ".order-of-day",
-              start: "top 80%",
-              once: true,
-            },
-          });
-          // Each day's connecting hairline draws downward as its moments settle in.
-          ScrollTrigger.create({
-            trigger: ".order-of-day",
-            start: "top 80%",
-            once: true,
-            onEnter: () =>
-              root.current
-                ?.querySelectorAll(".order-moments")
-                .forEach((el) => el.classList.add("line-drawn")),
-          });
           gsap.to(".hero-medallion", {
             rotation: desktop ? 24 : 10,
             ease: "none",
@@ -277,51 +250,6 @@ export default function GuestExperience({ initial }: { initial: GuestData }) {
               scrub: 1,
             },
           });
-          gsap.fromTo(
-            ".story-florals",
-            { y: desktop ? 65 : 25, rotation: -7 },
-            {
-              y: desktop ? -40 : -12,
-              rotation: -2,
-              ease: "none",
-              scrollTrigger: {
-                trigger: ".guest-story",
-                start: "top bottom",
-                end: "bottom top",
-                scrub: 1,
-              },
-            },
-          );
-          gsap.fromTo(
-            ".story-photo-memory",
-            { y: desktop ? -30 : -12, rotation: 7 },
-            {
-              y: desktop ? 40 : 15,
-              rotation: 3,
-              ease: "none",
-              scrollTrigger: {
-                trigger: ".guest-story",
-                start: "top bottom",
-                end: "bottom top",
-                scrub: 1,
-              },
-            },
-          );
-          gsap.fromTo(
-            ".travel-postcard",
-            { rotation: -6, y: 30 },
-            {
-              rotation: -2,
-              y: -15,
-              ease: "none",
-              scrollTrigger: {
-                trigger: ".guest-travel",
-                start: "top bottom",
-                end: "bottom top",
-                scrub: 1,
-              },
-            },
-          );
           gsap.from(".rsvp-stationery", {
             rotation: 3,
             y: 35,
@@ -439,7 +367,7 @@ export default function GuestExperience({ initial }: { initial: GuestData }) {
               names={data.wedding.names}
               location={data.wedding.location}
               locale={locale}
-              hasFaqs={!!data.faqs?.length}
+              hasFaqs
               onLocale={() => setLocale(locale === "en" ? "es" : "en")}
               onRsvp={() => setModal("rsvp")}
               onPass={() => setModal("pass")}
@@ -479,215 +407,20 @@ export default function GuestExperience({ initial }: { initial: GuestData }) {
                   ))}
                 </section>
               )}
-              <section id="story" className="guest-story">
-                <span className="story-watermark" aria-hidden="true">
-                  &
-                </span>
-                <figure className="story-photo-memory" aria-hidden="true">
-                  <WeddingPhoto placement="story" alt="" loading="lazy" />
-                  <figcaption>
-                    {locale === "en"
-                      ? "An evening to remember"
-                      : "Una noche para recordar"}
-                  </figcaption>
-                </figure>
-                <div className="story-florals">
-                  <WeddingPhoto
-                    placement="details"
-                    alt={
-                      locale === "en"
-                        ? "Garden roses, silk ribbon and wedding bands on linen"
-                        : "Rosas, cinta de seda y alianzas sobre lino"
-                    }
-                    loading="lazy"
-                  />
-                </div>
-                <div className="story-letter">
-                  <span className="story-letter-label">
-                    {locale === "en" ? "Dearest " : "Con cariño, para "}
-                    {guestFirstNamesLine(data.guests, locale)}
-                    ,
-                  </span>
-                  <span className="story-monogram">
-                    {data.wedding.names
-                      .split(" & ")
-                      .map((s) => s[0])
-                      .join(" + ")}
-                  </span>
-                  <h2>{c.story}</h2>
-                  <p>
-                    {locale === "es" &&
-                    typeof data.wedding.settings.story_es === "string"
-                      ? data.wedding.settings.story_es
-                      : data.wedding.story}
-                  </p>
-                  <span className="story-signature">{data.wedding.names}</span>
-                </div>
-              </section>
-              <section className="guest-programme" id="programme" tabIndex={-1}>
-                <div className="programme-intro">
-                  <div className="programme-detail-print" aria-hidden="true">
-                    <WeddingPhoto placement="details" alt="" loading="lazy" />
-                    <span>
-                      {locale === "en"
-                        ? "The little things, with love."
-                        : "Los detalles, con amor."}
-                    </span>
-                  </div>
-                  <GuestCrest
-                    monogram={weddingIdentity(data.wedding.settings).monogram}
-                    names={data.wedding.names}
-                    world={data.wedding.world}
-                    className="programme-crest"
-                    size={116}
-                    accessory={
-                      weddingBotanical(data.wedding.settings) ===
-                      "cherry-blossom" ? (
-                        <CherryBlossomMark className="programme-blossom" />
-                      ) : undefined
-                    }
-                  />
-                  <span>
-                    {formatDate(data.wedding.date, locale, {
-                      month: "long",
-                      year: "numeric",
-                    })}
-                  </span>
-                  <h2>{c.programme}</h2>
-                  <p>
-                    {locale === "en"
-                      ? "A few lovely things we have planned. These are the moments we have saved for you."
-                      : "Estos son los momentos que hemos preparado para ti."}
-                  </p>
-                  <a
-                    href={"/api/guest/calendar?token=" + data.token}
-                    className="guest-text-link"
-                  >
-                    <CalendarBlankIcon size={17} />
-                    {c.calendar}
-                  </a>
-                </div>
-                <div className="programme-events">
-                  <span className="programme-fold" aria-hidden="true" />
-                  <div className="programme-heading">
-                    {locale === "en"
-                      ? "The order of the day"
-                      : "El orden del día"}
-                  </div>
-                  <ol className="order-of-day">
-                    {orderOfDay.map(({ label, moments }) => (
-                      <li className="order-day" key={label}>
-                        <p className="order-day-label">{label}</p>
-                        <ol className="order-moments">
-                          {moments.map((event) => {
-                            const Moment = momentIcon(event.title);
-                            return (
-                              <li className="order-moment" key={event.id}>
-                                <span className="order-mark" aria-hidden="true">
-                                  <Moment size={15} />
-                                </span>
-                                <time
-                                  className="order-time"
-                                  dateTime={event.starts_at}
-                                >
-                                  {eventTime(
-                                    event.starts_at,
-                                    event.timezone,
-                                    locale,
-                                  )}
-                                </time>
-                                <div className="order-body">
-                                  <h3>
-                                    {locale === "es" && event.title_es
-                                      ? event.title_es
-                                      : event.title}
-                                  </h3>
-                                  {event.description && (
-                                    <p>{event.description}</p>
-                                  )}
-                                  <span className="order-venue">
-                                    {event.venue}
-                                  </span>
-                                  {event.dress_code && (
-                                    <small className="programme-dress">
-                                      <span>
-                                        {locale === "en"
-                                          ? "Dress code"
-                                          : "Vestimenta"}
-                                      </span>
-                                      {event.dress_code}
-                                    </small>
-                                  )}
-                                  <a
-                                    href={
-                                      "https://www.google.com/maps/search/?api=1&query=" +
-                                      encodeURIComponent(
-                                        event.venue + " " + event.address,
-                                      )
-                                    }
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="guest-text-link"
-                                  >
-                                    {c.directions}
-                                    <Arrow diagonal size={15} />
-                                  </a>
-                                </div>
-                              </li>
-                            );
-                          })}
-                        </ol>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              </section>
-              {!!data.faqs?.length && (
-                <section className="guest-faqs" id="faqs" tabIndex={-1}>
-                  <div className="faqs-intro">
-                    <GuestCrest
-                      monogram={weddingIdentity(data.wedding.settings).monogram}
-                      names={data.wedding.names}
-                      world={data.wedding.world}
-                      className="faqs-crest"
-                      size={92}
-                    />
-                    <h2>
-                      {locale === "en"
-                        ? "You might be wondering."
-                        : "Quizá te preguntes."}
-                    </h2>
-                    <p>
-                      {locale === "en"
-                        ? "The things guests usually write to ask. If yours is not here, tell us in your reply."
-                        : "Lo que suelen preguntarnos. Si falta la tuya, dínoslo en tu respuesta."}
-                    </p>
-                  </div>
-                  <ul className="faq-list">
-                    {data.faqs.map((faq) => (
-                      <li key={faq.id}>
-                        <details name="guest-faq">
-                          <summary>
-                            <span>
-                              {locale === "es" && faq.question_es
-                                ? faq.question_es
-                                : faq.question}
-                            </span>
-                            <i aria-hidden="true" />
-                          </summary>
-                          <p>
-                            {locale === "es" && faq.answer_es
-                              ? faq.answer_es
-                              : faq.answer}
-                          </p>
-                        </details>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              )}
+              <GuestStoryV3 data={data} locale={locale} heading={c.story} />
+              <GuestProgrammeV3
+                days={orderOfDay}
+                locale={locale}
+                token={data.token}
+                heading={c.programme}
+                calendarLabel={c.calendar}
+                directionsLabel={c.directions}
+                blossom={
+                  weddingBotanical(data.wedding.settings) === "cherry-blossom"
+                }
+              />
               <section
-                className="guest-wait"
+                className="guest-wait wait3-section"
                 aria-label={
                   locale === "en"
                     ? "Time until the wedding"
@@ -696,81 +429,26 @@ export default function GuestExperience({ initial }: { initial: GuestData }) {
               >
                 <GuestCountdown
                   target={
-                    chronologicalEvents[0]?.starts_at || data.wedding.date
+                    // Count to the first moment on the wedding day itself, so a
+                    // welcome party the night before does not steal a sleep.
+                    (
+                      chronologicalEvents.find(
+                        (event) =>
+                          new Date(event.starts_at).toLocaleDateString(
+                            "en-CA",
+                            { timeZone: event.timezone },
+                          ) === data.wedding.date.slice(0, 10),
+                      ) ?? chronologicalEvents[0]
+                    )?.starts_at || data.wedding.date
                   }
                   locale={locale}
                   married={data.wedding.status === "memories"}
+                  variant="sunset"
+                  location={data.wedding.location}
+                  calendarHref={"/api/guest/calendar?token=" + data.token}
                 />
               </section>
-              <section className="guest-travel" id="travel">
-                <div className="travel-photo-stack">
-                  <div className="travel-postmark" aria-hidden="true">
-                    <span>{locale === "en" ? "WITH LOVE" : "CON AMOR"}</span>
-                    <b>
-                      {formatDate(data.wedding.date, locale, {
-                        day: "2-digit",
-                        month: "short",
-                      })}
-                    </b>
-                    <svg viewBox="0 0 100 28" fill="none">
-                      <path d="M0 4Q25 -3 50 4T100 4M0 14Q25 7 50 14T100 14M0 24Q25 17 50 24T100 24" />
-                    </svg>
-                  </div>
-                  <div className="travel-card-back" aria-hidden="true">
-                    <span>
-                      {locale === "en" ? "Meet us here." : "Nos vemos aquí."}
-                    </span>
-                    <p>{data.wedding.location}</p>
-                  </div>
-                  <div className="travel-postcard">
-                    <WeddingPhoto
-                      editControl
-                      placement="venue"
-                      alt={"A postcard from " + data.wedding.location}
-                      loading="lazy"
-                    />
-                    <span>
-                      {locale === "en" ? "Greetings from" : "Saludos desde"}
-                      <br />
-                      <em>{data.wedding.location.split(",")[0]}</em>
-                    </span>
-                  </div>
-                </div>
-                <div className="guest-travel-copy">
-                  <h2>{c.journey}</h2>
-                  {data.travel.map((t) => (
-                    <article key={t.id}>
-                      <h3>{t.title}</h3>
-                      <p>{t.description}</p>
-                      {t.price && <small>{t.price}</small>}
-                      <a
-                        href={
-                          t.url ||
-                          "https://www.google.com/maps/search/?api=1&query=" +
-                            encodeURIComponent(t.address)
-                        }
-                        target="_blank"
-                        rel="noreferrer"
-                        className="guest-text-link"
-                      >
-                        {t.type === "hotel"
-                          ? locale === "en"
-                            ? "Find your stay"
-                            : "Encuentra alojamiento"
-                          : c.directions}
-                        <Arrow diagonal size={15} />
-                      </a>
-                    </article>
-                  ))}
-                  {!data.travel.length && (
-                    <p>
-                      {locale === "en"
-                        ? "Travel details will be shared by your hosts."
-                        : "Los anfitriones compartirán los detalles del viaje."}
-                    </p>
-                  )}
-                </div>
-              </section>
+              <GuestTravel data={data} locale={locale} />
               <div className="guest-reply-thread" aria-hidden="true">
                 <span />
                 <svg viewBox="0 0 140 60" fill="none">
@@ -788,72 +466,12 @@ export default function GuestExperience({ initial }: { initial: GuestData }) {
                 locale={locale}
                 onUpload={() => setModal("photos")}
               />
-              {data.registry.length > 0 && (
-                <section className="guest-registry">
-                  <h2>{c.gifts}</h2>
-                  <p>
-                    {locale === "en"
-                      ? "For those who have asked, a few things for our next chapter."
-                      : "Para quienes nos han preguntado, algunas ideas para nuestra próxima etapa."}
-                  </p>
-                  {data.registry.map((r) => (
-                    <a
-                      className="guest-text-link"
-                      href={r.url}
-                      key={r.id}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {r.title}
-                      <Arrow diagonal />
-                    </a>
-                  ))}
-                </section>
-              )}
-              <section className="guest-questions">
-                <h2>
-                  {locale === "en"
-                    ? "A few things to know."
-                    : "Algunos detalles más."}
-                </h2>
-                <div>
-                  {[
-                    [
-                      locale === "en"
-                        ? "What should I wear?"
-                        : "¿Qué me pongo?",
-                      data.events[0]?.dress_code ||
-                        (locale === "en"
-                          ? "Something that makes you feel like yourself."
-                          : "Algo que te haga sentir bien."),
-                    ],
-                    [
-                      locale === "en"
-                        ? "Can I update my response?"
-                        : "¿Puedo actualizar mi respuesta?",
-                      locale === "en"
-                        ? "Of course. Use your personal invitation to make changes before the RSVP deadline."
-                        : "Claro. Usa tu invitación personal para hacer cambios antes de la fecha límite.",
-                    ],
-                    [
-                      locale === "en"
-                        ? "Can I bring someone?"
-                        : "¿Puedo llevar acompañante?",
-                      locale === "en"
-                        ? "Everyone included in your invitation is listed in your RSVP. Please contact your hosts if you have a question."
-                        : "Todas las personas invitadas aparecen en tu respuesta. Contacta a los anfitriones si tienes alguna duda.",
-                    ],
-                  ].map(([q, a]) => (
-                    <details key={q}>
-                      <summary>
-                        {q}
-                        <span>+</span>
-                      </summary>
-                      <p>{a}</p>
-                    </details>
-                  ))}
-                </div>
-              </section>
+              <GuestRegistry data={data} locale={locale} />
+              <GuestQuestions
+                data={data}
+                locale={locale}
+                onContact={() => setModal("contact")}
+              />
               <GuestRequests data={data} locale={locale} refresh={refresh} />
               <footer className="guest-footer">
                 {weddingIdentity(data.wedding.settings).showPlanner &&
@@ -883,6 +501,7 @@ export default function GuestExperience({ initial }: { initial: GuestData }) {
                 <CalendarBlankIcon size={17} />
                 {c.pass}
               </button>
+              <GuestTableFinder data={data} locale={locale} />
               <button onClick={() => setModal("rsvp")}>
                 {data.responses.length ? c.update : c.respond}
                 <Arrow diagonal size={16} />

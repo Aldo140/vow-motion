@@ -1,7 +1,12 @@
 "use client";
 import { weddingBotanical } from "@/lib/wedding-design";
 import { guestFirstNamesLine } from "@/lib/guest-display";
-import { CherryBlossomBranch, CherryBlossomPetals } from "./guest-botanical";
+import {
+  CherryBlossomBranch,
+  CherryBlossomDrift,
+  CherryBlossomPetals,
+} from "./guest-botanical";
+import { WaxSeal, breakSeal, markArrival } from "./guest-invitation-gate";
 import WeddingPhoto from "./wedding-photo";
 
 import Link from "next/link";
@@ -45,7 +50,7 @@ export default function GuestSealGate({
       .split(" & ")
       .map((name) => name.trim()[0])
       .filter(Boolean)
-      .join("");
+      .join(" & ");
 
   const { contextSafe } = useGSAP(() => {}, { scope: root });
 
@@ -60,40 +65,42 @@ export default function GuestSealGate({
       onOpen();
       return;
     }
-    // The seal breaks, the flap falls open, the card rises out.
-    gsap
-      .timeline({ defaults: { ease: "power3.out" }, onComplete: onOpen })
+    // The seal cracks in two, the flap lifts, the card rises into the light.
+    root.current?.classList.add("is-opening");
+    const tl = gsap.timeline({
+      defaults: { ease: "power3.out" },
+      onComplete: () => {
+        markArrival();
+        onOpen();
+      },
+    });
+    breakSeal(tl, ".seal-break", 0);
+    tl.to(".seal-instruction", { opacity: 0, duration: 0.2 }, 0)
       .to(
         ".sealed-bough",
-        { rotation: "+=3", duration: 0.14, yoyo: true, repeat: 3 },
-        0,
+        { rotation: "+=4", duration: 0.5, yoyo: true, repeat: 1, ease: "sine.inOut" },
+        0.3,
       )
       .to(
         ".cherry-resting-petal",
         {
-          x: () => gsap.utils.random(-25, 55),
-          y: () => gsap.utils.random(75, 150),
-          rotation: () => gsap.utils.random(180, 420),
-          stagger: 0.06,
-          duration: 0.85,
-          ease: "power1.in",
+          x: () => gsap.utils.random(-60, 90),
+          y: () => gsap.utils.random(-140, -40),
+          rotation: () => gsap.utils.random(-260, 380),
+          stagger: 0.05,
+          duration: 1.2,
+          ease: "power2.out",
         },
-        0,
+        0.4,
       )
-      .to(
-        ".cherry-resting-petal",
-        { opacity: 0, duration: 0.25, stagger: 0.06 },
-        0.5,
-      )
-      .to(".seal-wax", { scale: 1.08, duration: 0.12 }, 0)
-      .to(
-        ".seal-wax",
-        { y: 26, rotation: -18, opacity: 0, duration: 0.45 },
-        0.12,
-      )
-      .to(".seal-flap", { rotationX: -168, duration: 0.5 }, 0.2)
-      .to(".seal-card", { y: -92, duration: 0.55 }, 0.34)
-      .to(".seal-envelope", { y: 30, opacity: 0, duration: 0.24 }, 0.62);
+      .to(".cherry-resting-petal", { opacity: 0, duration: 0.4, stagger: 0.05 }, 1.1)
+      .to(".seal-flap", { rotationX: -172, duration: 0.85, ease: "power2.inOut" }, 0.34)
+      .to(".seal-card", { y: -96, duration: 0.8, ease: "power2.inOut" }, 0.9)
+      .to(".opening-dedication, .gate-top", { opacity: 0, duration: 0.5 }, 1)
+      .to(".seal-card", { scale: 1.12, duration: 0.8, ease: "power2.inOut" }, 1.6)
+      .to(".seal-envelope", { y: 40, duration: 0.8, ease: "power2.in" }, 1.6)
+      .to(".gate-glow", { opacity: 1, scale: 1.6, duration: 0.9, ease: "power2.in" }, 1.4)
+      .to(".opening-light", { opacity: 1, duration: 0.55, ease: "power1.in" }, 2.05);
   });
 
   return (
@@ -104,6 +111,12 @@ export default function GuestSealGate({
         alt=""
         fetchPriority="high"
       />
+      <div className="gate-atmosphere" aria-hidden="true">
+        <span className="gate-glow" />
+      </div>
+      {weddingBotanical(data.wedding.settings) === "cherry-blossom" && (
+        <CherryBlossomDrift className="gate-drift" />
+      )}
       <div className="gate-top">
         <Link href="/">VOW MOTION</Link>
         <button
@@ -174,9 +187,7 @@ export default function GuestSealGate({
             locale === "en" ? "Open your invitation" : "Abre tu invitación"
           }
         >
-          <span className="seal-wax" aria-hidden="true">
-            <i>{initials}</i>
-          </span>
+          <WaxSeal initials={initials} className="seal-wax" />
           <span className="seal-instruction" aria-hidden="true">
             {locale === "en" ? "Break the seal" : "Rompe el sello"}
           </span>
@@ -206,6 +217,7 @@ export default function GuestSealGate({
       <small className="gate-bottom">
         {world.name.toUpperCase()} · VOW MOTION
       </small>
+      <span className="opening-light" aria-hidden="true" />
     </main>
   );
 }
