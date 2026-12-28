@@ -24,6 +24,7 @@ import GuestRequests from "./guest-requests";
 import GuestSealGate from "./guest-seal-gate";
 import GuestSimpleView from "./guest-simple-view";
 import GuestWeddingPass from "./guest-wedding-pass";
+import GuestTableFinder from "./guest-table-finder";
 import { ContactModal } from "./guest/contact-modal";
 import { copy } from "./guest/copy";
 import { RsvpModal } from "./guest/rsvp-modal";
@@ -883,6 +884,7 @@ export default function GuestExperience({ initial }: { initial: GuestData }) {
                 <CalendarBlankIcon size={17} />
                 {c.pass}
               </button>
+              <GuestTableFinder data={data} locale={locale} />
               <button onClick={() => setModal("rsvp")}>
                 {data.responses.length ? c.update : c.respond}
                 <Arrow diagonal size={16} />
