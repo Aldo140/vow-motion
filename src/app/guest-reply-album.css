@@ -112,7 +112,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 11px;
+  font-size: 14px;
 }
 .immersive-invitation .reply-letter .reply-guest-names {
   font-family: var(--serif);
@@ -130,13 +130,12 @@
   text-wrap: balance;
 }
 .reply-deadline {
-  padding: 18px 0;
+  padding: 4px 0 20px;
   display: grid;
-  gap: 7px;
-  border-top: 1px solid var(--guest-line);
+  gap: 4px;
 }
 .reply-deadline > span {
-  font-size: 11px;
+  font-size: 15px;
 }
 .reply-deadline > time {
   font-family: var(--serif);
@@ -150,17 +149,63 @@
   justify-content: space-between;
   align-items: center;
   gap: 14px;
-  padding: 15px 20px;
-  font-size: 12px;
+  padding: 15px 22px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 999px;
 }
 .reply-action svg {
   flex-shrink: 0;
 }
 .immersive-invitation .reply-suite .reply-footnote {
-  font-size: 11px;
-  line-height: 1.7;
-  margin: 17px 0 0;
-  max-width: 34ch;
+  font-size: 15px;
+  line-height: 1.55;
+  margin: 16px 0 0;
+  max-width: 36ch;
+}
+/* After replying: who is coming, at a glance, before changing anything. */
+.reply-ledger {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 22px;
+  display: grid;
+  gap: 12px;
+}
+.reply-ledger li {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  column-gap: 12px;
+  align-items: start;
+}
+.reply-ledger-mark {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: var(--guest-accent);
+  color: var(--guest-bg);
+}
+.reply-ledger li.is-regret .reply-ledger-mark {
+  background: transparent;
+  border: 1px dashed var(--guest-line);
+}
+.reply-ledger strong {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 21px;
+  line-height: 1.25;
+}
+.reply-ledger li > span:last-child {
+  font-size: 15px;
+  line-height: 1.45;
+  opacity: 0.85;
+}
+.reply-ledger em {
+  font-family: var(--serif);
+  color: var(--guest-accent);
 }
 .immersive-invitation .reply-suite .reply-saved {
   display: flex;
@@ -554,7 +599,7 @@
     padding: 29px 25px 27px;
   }
   .reply-addressee {
-    font-size: 10px;
+    font-size: 14px;
   }
   .immersive-invitation .reply-letter .reply-guest-names {
     font-size: 26px;
@@ -565,17 +610,17 @@
     margin-bottom: 23px;
   }
   .reply-deadline {
-    padding: 18px 0 22px;
+    padding: 2px 0 20px;
   }
   .reply-deadline > time {
     font-size: 22px;
   }
   .immersive-invitation .reply-suite .reply-action {
-    font-size: 12px;
-    padding-inline: 17px;
+    font-size: 16px;
+    padding-inline: 20px;
   }
   .immersive-invitation .reply-suite .reply-footnote {
-    font-size: 10px;
+    font-size: 15px;
   }
   .reply-bottom-note {
     margin-top: 35px;

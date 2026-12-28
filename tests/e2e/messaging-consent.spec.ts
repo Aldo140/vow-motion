@@ -37,9 +37,12 @@ test("RSVP collects optional permission, protects households, and makes opt out 
     .locator(".guest-dock")
     .getByRole("button", { name: /Your RSVP|Update our response/ })
     .click();
-  await page.getByRole("button", { name: "A few little details" }).click();
-  for (const meal of await page.getByLabel("What should we prepare?").all())
-    await meal.selectOption("Garden risotto");
+  await page.getByRole("button", { name: "Choose dinner" }).click();
+  for (const menu of await page
+    .getByRole("group", { name: /What should we prepare/ })
+    .all())
+    await menu.getByRole("radio", { name: /Garden risotto/ }).check();
+  await page.getByRole("button", { name: "Last touches" }).click();
   const choices = page.locator(".wedding-updates-person");
   for (const checkbox of await choices.getByRole("checkbox").all())
     await expect(checkbox).not.toBeChecked();
@@ -58,7 +61,7 @@ test("RSVP collects optional permission, protects households, and makes opt out 
       .toBe(true);
     await page.screenshot({ path: `artifacts/rsvp-updates-${width}.png` });
   }
-  await page.getByRole("button", { name: "Save our response" }).click();
+  await page.getByRole("button", { name: "Send our reply" }).click();
   await expect(
     page.getByRole("dialog", { name: "A place in our story." }),
   ).toBeVisible();

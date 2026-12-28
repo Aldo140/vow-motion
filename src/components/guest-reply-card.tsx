@@ -9,6 +9,7 @@ import { Arrow } from "./ui";
 import { weddingIdentity } from "@/lib/identity";
 import { weddingBotanical } from "@/lib/wedding-design";
 import { CherryBlossomMark } from "./guest-botanical";
+import { mealLabel } from "./guest/rsvp-modal";
 
 export default function GuestReplyCard({
   data,
@@ -20,6 +21,16 @@ export default function GuestReplyCard({
   onReply: () => void;
 }) {
   const replied = data.responses.length > 0;
+  const replyEvents = data.events.filter((event) => event.rsvp_required);
+  const ledger = data.guests.map((guest) => {
+    const mine = data.responses.filter((r) => r.guest_id === guest.id);
+    const coming = mine.filter((r) => r.attending);
+    return {
+      guest,
+      coming: coming.length,
+      meal: coming.find((r) => r.meal)?.meal || "",
+    };
+  });
   const names = data.guests
     .map((guest) => guest.name.split(" ")[0])
     .join(" & ");
@@ -72,17 +83,47 @@ export default function GuestReplyCard({
                   ? "Will you join us?"
                   : "¿Nos acompañas?"}
             </h2>
-            {replied && (
-              <p className="reply-saved">
-                <CheckIcon size={17} aria-hidden="true" />
-                {locale === "en"
-                  ? "Your household’s response is saved."
-                  : "Hemos guardado la respuesta de tu familia."}
-              </p>
-            )}
+            {replied ? (
+              <ul className="reply-ledger">
+                {ledger.map(({ guest, coming, meal }) => (
+                  <li
+                    key={guest.id}
+                    className={coming ? "is-coming" : "is-regret"}
+                  >
+                    <span className="reply-ledger-mark" aria-hidden="true">
+                      {coming ? <CheckIcon size={14} weight="bold" /> : null}
+                    </span>
+                    <strong>{guest.name}</strong>
+                    <span>
+                      {coming
+                        ? locale === "en"
+                          ? coming === replyEvents.length
+                            ? replyEvents.length > 1
+                              ? "Coming to everything"
+                              : "Coming"
+                            : `Coming to ${coming} of ${replyEvents.length}`
+                          : coming === replyEvents.length
+                            ? "Asistirá a todo"
+                            : `Asistirá a ${coming} de ${replyEvents.length}`
+                        : locale === "en"
+                          ? "Sending regrets"
+                          : "No podrá asistir"}
+                      {coming > 0 && meal ? " · " : ""}
+                      {coming > 0 && meal && <em>{mealLabel(meal, locale)}</em>}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
             <div className="reply-deadline">
               <span>
-                {locale === "en" ? "Kindly reply by" : "Confirma antes del"}
+                {replied
+                  ? locale === "en"
+                    ? "Plans change. You can update this until"
+                    : "Los planes cambian. Puedes actualizarla hasta el"
+                  : locale === "en"
+                    ? "Kindly reply by"
+                    : "Confirma antes del"}
               </span>
               <time dateTime={data.wedding.rsvp_deadline}>
                 {formatDate(data.wedding.rsvp_deadline, locale, {
@@ -96,19 +137,21 @@ export default function GuestReplyCard({
               <span>
                 {replied
                   ? locale === "en"
-                    ? "Update our response"
-                    : "Actualizar nuestra respuesta"
+                    ? "Change our reply"
+                    : "Cambiar nuestra respuesta"
                   : locale === "en"
-                    ? "Your RSVP"
-                    : "Tu respuesta"}
+                    ? "Reply for the household"
+                    : "Responder por la familia"}
               </span>
               <Arrow diagonal size={22} />
             </button>
-            <p className="reply-footnote">
-              {locale === "en"
-                ? "Attendance, menu choices, and the little things we should know—all in one reply."
-                : "Asistencia, menú y los pequeños detalles que debemos saber, en una sola respuesta."}
-            </p>
+            {!replied && (
+              <p className="reply-footnote">
+                {locale === "en"
+                  ? "Everyone in one reply: each event, a dinner choice from the menu, and any allergies. About two minutes."
+                  : "Todos en una respuesta: cada evento, el plato del menú y cualquier alergia. Unos dos minutos."}
+              </p>
+            )}
           </div>
         </div>
       </div>
