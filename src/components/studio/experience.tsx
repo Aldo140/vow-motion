@@ -441,6 +441,7 @@ function DesignEditor(props: Props) {
                     <option value="olive">Olive</option>
                     <option value="blue">Blue</option>
                     <option value="wine">Wine</option>
+                    <option value="teal">Teal</option>
                   </select>
                 </Field>
                 <Field label="Planner attribution">

@@ -98,13 +98,21 @@ export function resolveWeddingMedia(
   placement: Placement,
   token?: string,
 ) {
-  const defaults = {
+  const defaults: Record<Placement, string> = {
     opening: getWorld(wedding.world).image,
     invitation: getWorld(wedding.world).image,
     venue: getWorld(wedding.world).image,
     story: "/images/wedding-evening.webp",
     details: "/images/wedding-details.webp",
   };
+  // A planner showcase can point a placement at an illustration that ships with
+  // the site. Only files under /images/showcase/ are accepted, so settings can
+  // never name an outside address.
+  const showcase = z
+    .record(z.string(), z.string().regex(/^\/images\/showcase\/[a-z0-9-]+\.webp$/))
+    .catch({})
+    .parse(wedding.settings.showcase_media ?? {});
+  if (showcase[placement]) defaults[placement] = showcase[placement];
   const media = mediaSchema.catch({}).parse(wedding.settings.media ?? {});
   // The opening background borrows the invitation photo until the couple
   // chooses one of its own, which is how every opening looked before it had a
