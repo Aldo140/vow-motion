@@ -98,6 +98,7 @@ export default function IdentityEditor({
               <option value="olive">Olive</option>
               <option value="blue">Blue</option>
               <option value="wine">Wine</option>
+              <option value="teal">Teal</option>
             </select>
           </Field>
           <Field label={`Image focal point · ${identity.imagePosition}%`}>

@@ -6,7 +6,7 @@ export const identitySchema = z.object({
   typography: z
     .enum(["world", "editorial", "classic", "modern"])
     .default("world"),
-  accent: z.enum(["world", "olive", "blue", "wine"]).default("world"),
+  accent: z.enum(["world", "olive", "blue", "wine", "teal"]).default("world"),
   imagePosition: z.number().int().min(0).max(100).default(50),
   plannerName: z.string().trim().max(100).default(""),
   showPlanner: z.boolean().default(false),
@@ -27,8 +27,8 @@ export function identityStyle(
     modern: '"Manrope", sans-serif',
   };
   const colors = dark
-    ? { olive: "#c4d0ad", blue: "#b4c9e5", wine: "#e4b9c4" }
-    : { olive: "#405039", blue: "#29466b", wine: "#703c4c" };
+    ? { olive: "#c4d0ad", blue: "#b4c9e5", wine: "#e4b9c4", teal: "#9fd6d8" }
+    : { olive: "#405039", blue: "#29466b", wine: "#703c4c", teal: "#1d6f73" };
   return {
     "--identity-position": `${identity.imagePosition}%`,
     ...(identity.typography !== "world"

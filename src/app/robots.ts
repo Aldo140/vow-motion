@@ -14,6 +14,7 @@ export default function robots(): MetadataRoute.Robots {
         "/w/",
         "/f/",
         "/demo/",
+        "/for/",
         "/documents/",
         "/design-preview",
         "/admin",
