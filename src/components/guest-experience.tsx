@@ -10,8 +10,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import GuestCountdown from "./guest-countdown";
-import GuestCrest from "./guest-crest";
-import WeddingPhoto, { WeddingMediaProvider } from "./wedding-photo";
+import { WeddingMediaProvider } from "./wedding-photo";
 import GuestInvitationGate from "./guest-invitation-gate";
 import GuestInvitationHero from "./guest-invitation-hero";
 import GuestMemoryAlbum from "./guest-memory-album";
@@ -241,35 +240,6 @@ export default function GuestExperience({ initial }: { initial: GuestData }) {
               scrub: 1,
             },
           });
-          // The crest draws itself the first time the order of the day arrives.
-          ScrollTrigger.create({
-            trigger: ".programme-crest",
-            start: "top 85%",
-            once: true,
-            onEnter: (self) => self.trigger?.classList.add("crest-drawn"),
-          });
-          gsap.from(".order-moment", {
-            y: 18,
-            opacity: 0,
-            duration: 0.65,
-            stagger: 0.07,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: ".order-of-day",
-              start: "top 80%",
-              once: true,
-            },
-          });
-          // Each day's connecting hairline draws downward as its moments settle in.
-          ScrollTrigger.create({
-            trigger: ".order-of-day",
-            start: "top 80%",
-            once: true,
-            onEnter: () =>
-              root.current
-                ?.querySelectorAll(".order-moments")
-                .forEach((el) => el.classList.add("line-drawn")),
-          });
           gsap.to(".hero-medallion", {
             rotation: desktop ? 24 : 10,
             ease: "none",
@@ -280,36 +250,6 @@ export default function GuestExperience({ initial }: { initial: GuestData }) {
               scrub: 1,
             },
           });
-          gsap.fromTo(
-            ".story-florals",
-            { y: desktop ? 65 : 25, rotation: -7 },
-            {
-              y: desktop ? -40 : -12,
-              rotation: -2,
-              ease: "none",
-              scrollTrigger: {
-                trigger: ".guest-story",
-                start: "top bottom",
-                end: "bottom top",
-                scrub: 1,
-              },
-            },
-          );
-          gsap.fromTo(
-            ".story-photo-memory",
-            { y: desktop ? -30 : -12, rotation: 7 },
-            {
-              y: desktop ? 40 : 15,
-              rotation: 3,
-              ease: "none",
-              scrollTrigger: {
-                trigger: ".guest-story",
-                start: "top bottom",
-                end: "bottom top",
-                scrub: 1,
-              },
-            },
-          );
           gsap.from(".rsvp-stationery", {
             rotation: 3,
             y: 35,

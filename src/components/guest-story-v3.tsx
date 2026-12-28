@@ -190,8 +190,8 @@ export default function GuestStoryV3({
               <WeddingPhoto placement="story" alt="" loading="lazy" />
               <figcaption>
                 {locale === "en"
-                  ? "An evening to remember"
-                  : "Una noche para recordar"}
+                  ? "One of our favourite days"
+                  : "Uno de nuestros días favoritos"}
               </figcaption>
             </figure>
           )}

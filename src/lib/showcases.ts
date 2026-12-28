@@ -201,6 +201,12 @@ export async function createShowcaseDemo(showcase: Showcase) {
             guest.id,
           ]);
       }
+      // Seat the visiting household so the table finder has something to show.
+      const seat = (await c.query<{ id: string }>(
+        "SELECT id FROM seating_tables WHERE wedding_id=$1 AND name=$2",
+        [weddingId, showcase.tables[0]])).rows[0];
+      if (seat) for (const guest of guests)
+        await c.query("INSERT INTO seat_assignments(guest_id,table_id) VALUES($1,$2) ON CONFLICT(guest_id) DO UPDATE SET table_id=excluded.table_id", [guest.id, seat.id]);
     }
     await c.query("UPDATE messages SET body=$1 WHERE wedding_id=$2", [showcase.note, weddingId]);
   });
