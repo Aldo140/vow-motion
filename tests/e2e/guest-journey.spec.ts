@@ -40,10 +40,13 @@ test("the invitation contents lead through the celebration, RSVP and wedding pas
   await expect(
     page.getByRole("dialog", { name: "Will you join us?" }),
   ).toBeVisible();
-  await page.getByRole("button", { name: "A few little details" }).click();
-  for (const meal of await page.getByLabel("What should we prepare?").all())
-    await meal.selectOption("Garden risotto");
-  await page.getByRole("button", { name: "Save our response" }).click();
+  await page.getByRole("button", { name: "Choose dinner" }).click();
+  for (const menu of await page
+    .getByRole("group", { name: /What should we prepare/ })
+    .all())
+    await menu.getByRole("radio", { name: /Garden risotto/ }).check();
+  await page.getByRole("button", { name: "Last touches" }).click();
+  await page.getByRole("button", { name: "Send our reply" }).click();
   const confirmation = page.getByRole("dialog", {
     name: "A place in our story.",
   });

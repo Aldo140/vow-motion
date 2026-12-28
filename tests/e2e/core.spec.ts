@@ -73,11 +73,13 @@ test("marketing, private demo, guest RSVP, seating, and CSV export", async ({
     .locator(".guest-dock")
     .getByRole("button", { name: "Your RSVP" })
     .click();
-  await page.getByRole("button", { name: "A few little details" }).click();
-  const meals = page.getByLabel("What should we prepare?");
-  for (let i = 0; i < (await meals.count()); i++)
-    await meals.nth(i).selectOption("Garden risotto");
-  await page.getByRole("button", { name: "Save our response" }).click();
+  await page.getByRole("button", { name: "Choose dinner" }).click();
+  for (const menu of await page
+    .getByRole("group", { name: /What should we prepare/ })
+    .all())
+    await menu.getByRole("radio", { name: /Garden risotto/ }).check();
+  await page.getByRole("button", { name: "Last touches" }).click();
+  await page.getByRole("button", { name: "Send our reply" }).click();
   await expect(
     page.getByRole("heading", { name: "A place in our story." }),
   ).toBeVisible();
