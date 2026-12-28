@@ -2,16 +2,14 @@
 import { identityStyle, weddingIdentity } from "@/lib/identity";
 import type { GuestData } from "@/lib/types";
 import { weddingBotanical } from "@/lib/wedding-design";
-import { eventTime, formatDate, getWorld } from "@/lib/worlds";
+import { formatDate, getWorld } from "@/lib/worlds";
 import { guestFirstNamesLine } from "@/lib/guest-display";
-import { momentIcon } from "@/lib/moment-icon";
 import { useGSAP } from "@gsap/react";
 import { CalendarBlankIcon } from "@phosphor-icons/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CherryBlossomMark } from "./guest-botanical";
 import GuestCountdown from "./guest-countdown";
 import GuestCrest from "./guest-crest";
 import WeddingPhoto, { WeddingMediaProvider } from "./wedding-photo";
@@ -19,6 +17,7 @@ import GuestInvitationGate from "./guest-invitation-gate";
 import GuestInvitationHero from "./guest-invitation-hero";
 import GuestMemoryAlbum from "./guest-memory-album";
 import GuestNavigation from "./guest-navigation";
+import GuestProgrammeV3 from "./guest-programme-v3";
 import GuestReplyCard from "./guest-reply-card";
 import GuestRequests from "./guest-requests";
 import GuestSealGate from "./guest-seal-gate";
@@ -524,124 +523,17 @@ export default function GuestExperience({ initial }: { initial: GuestData }) {
                   <span className="story-signature">{data.wedding.names}</span>
                 </div>
               </section>
-              <section className="guest-programme" id="programme" tabIndex={-1}>
-                <div className="programme-intro">
-                  <div className="programme-detail-print" aria-hidden="true">
-                    <WeddingPhoto placement="details" alt="" loading="lazy" />
-                    <span>
-                      {locale === "en"
-                        ? "The little things, with love."
-                        : "Los detalles, con amor."}
-                    </span>
-                  </div>
-                  <GuestCrest
-                    monogram={weddingIdentity(data.wedding.settings).monogram}
-                    names={data.wedding.names}
-                    world={data.wedding.world}
-                    className="programme-crest"
-                    size={116}
-                    accessory={
-                      weddingBotanical(data.wedding.settings) ===
-                      "cherry-blossom" ? (
-                        <CherryBlossomMark className="programme-blossom" />
-                      ) : undefined
-                    }
-                  />
-                  <span>
-                    {formatDate(data.wedding.date, locale, {
-                      month: "long",
-                      year: "numeric",
-                    })}
-                  </span>
-                  <h2>{c.programme}</h2>
-                  <p>
-                    {locale === "en"
-                      ? "A few lovely things we have planned. These are the moments we have saved for you."
-                      : "Estos son los momentos que hemos preparado para ti."}
-                  </p>
-                  <a
-                    href={"/api/guest/calendar?token=" + data.token}
-                    className="guest-text-link"
-                  >
-                    <CalendarBlankIcon size={17} />
-                    {c.calendar}
-                  </a>
-                </div>
-                <div className="programme-events">
-                  <span className="programme-fold" aria-hidden="true" />
-                  <div className="programme-heading">
-                    {locale === "en"
-                      ? "The order of the day"
-                      : "El orden del día"}
-                  </div>
-                  <ol className="order-of-day">
-                    {orderOfDay.map(({ label, moments }) => (
-                      <li className="order-day" key={label}>
-                        <p className="order-day-label">{label}</p>
-                        <ol className="order-moments">
-                          {moments.map((event) => {
-                            const Moment = momentIcon(event.title);
-                            return (
-                              <li className="order-moment" key={event.id}>
-                                <span className="order-mark" aria-hidden="true">
-                                  <Moment size={15} />
-                                </span>
-                                <time
-                                  className="order-time"
-                                  dateTime={event.starts_at}
-                                >
-                                  {eventTime(
-                                    event.starts_at,
-                                    event.timezone,
-                                    locale,
-                                  )}
-                                </time>
-                                <div className="order-body">
-                                  <h3>
-                                    {locale === "es" && event.title_es
-                                      ? event.title_es
-                                      : event.title}
-                                  </h3>
-                                  {event.description && (
-                                    <p>{event.description}</p>
-                                  )}
-                                  <span className="order-venue">
-                                    {event.venue}
-                                  </span>
-                                  {event.dress_code && (
-                                    <small className="programme-dress">
-                                      <span>
-                                        {locale === "en"
-                                          ? "Dress code"
-                                          : "Vestimenta"}
-                                      </span>
-                                      {event.dress_code}
-                                    </small>
-                                  )}
-                                  <a
-                                    href={
-                                      "https://www.google.com/maps/search/?api=1&query=" +
-                                      encodeURIComponent(
-                                        event.venue + " " + event.address,
-                                      )
-                                    }
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="guest-text-link"
-                                  >
-                                    {c.directions}
-                                    <Arrow diagonal size={15} />
-                                  </a>
-                                </div>
-                              </li>
-                            );
-                          })}
-                        </ol>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              </section>
+              <GuestProgrammeV3
+                days={orderOfDay}
+                locale={locale}
+                token={data.token}
+                heading={c.programme}
+                calendarLabel={c.calendar}
+                directionsLabel={c.directions}
+                blossom={
+                  weddingBotanical(data.wedding.settings) === "cherry-blossom"
+                }
+              />
               {!!data.faqs?.length && (
                 <section className="guest-faqs" id="faqs" tabIndex={-1}>
                   <div className="faqs-intro">
