@@ -3,7 +3,6 @@ import { identityStyle, weddingIdentity } from "@/lib/identity";
 import type { GuestData } from "@/lib/types";
 import { weddingBotanical } from "@/lib/wedding-design";
 import { eventTime, formatDate, getWorld } from "@/lib/worlds";
-import { guestFirstNamesLine } from "@/lib/guest-display";
 import { momentIcon } from "@/lib/moment-icon";
 import { useGSAP } from "@gsap/react";
 import { CalendarBlankIcon } from "@phosphor-icons/react";
@@ -23,6 +22,7 @@ import GuestReplyCard from "./guest-reply-card";
 import GuestRequests from "./guest-requests";
 import GuestSealGate from "./guest-seal-gate";
 import GuestSimpleView from "./guest-simple-view";
+import GuestStoryV3 from "./guest-story-v3";
 import GuestWeddingPass from "./guest-wedding-pass";
 import { ContactModal } from "./guest/contact-modal";
 import { copy } from "./guest/copy";
@@ -479,51 +479,7 @@ export default function GuestExperience({ initial }: { initial: GuestData }) {
                   ))}
                 </section>
               )}
-              <section id="story" className="guest-story">
-                <span className="story-watermark" aria-hidden="true">
-                  &
-                </span>
-                <figure className="story-photo-memory" aria-hidden="true">
-                  <WeddingPhoto placement="story" alt="" loading="lazy" />
-                  <figcaption>
-                    {locale === "en"
-                      ? "An evening to remember"
-                      : "Una noche para recordar"}
-                  </figcaption>
-                </figure>
-                <div className="story-florals">
-                  <WeddingPhoto
-                    placement="details"
-                    alt={
-                      locale === "en"
-                        ? "Garden roses, silk ribbon and wedding bands on linen"
-                        : "Rosas, cinta de seda y alianzas sobre lino"
-                    }
-                    loading="lazy"
-                  />
-                </div>
-                <div className="story-letter">
-                  <span className="story-letter-label">
-                    {locale === "en" ? "Dearest " : "Con cariño, para "}
-                    {guestFirstNamesLine(data.guests, locale)}
-                    ,
-                  </span>
-                  <span className="story-monogram">
-                    {data.wedding.names
-                      .split(" & ")
-                      .map((s) => s[0])
-                      .join(" + ")}
-                  </span>
-                  <h2>{c.story}</h2>
-                  <p>
-                    {locale === "es" &&
-                    typeof data.wedding.settings.story_es === "string"
-                      ? data.wedding.settings.story_es
-                      : data.wedding.story}
-                  </p>
-                  <span className="story-signature">{data.wedding.names}</span>
-                </div>
-              </section>
+              <GuestStoryV3 data={data} locale={locale} heading={c.story} />
               <section className="guest-programme" id="programme" tabIndex={-1}>
                 <div className="programme-intro">
                   <div className="programme-detail-print" aria-hidden="true">
@@ -687,7 +643,7 @@ export default function GuestExperience({ initial }: { initial: GuestData }) {
                 </section>
               )}
               <section
-                className="guest-wait"
+                className="guest-wait wait3-section"
                 aria-label={
                   locale === "en"
                     ? "Time until the wedding"
@@ -696,10 +652,23 @@ export default function GuestExperience({ initial }: { initial: GuestData }) {
               >
                 <GuestCountdown
                   target={
-                    chronologicalEvents[0]?.starts_at || data.wedding.date
+                    // Count to the first moment on the wedding day itself, so a
+                    // welcome party the night before does not steal a sleep.
+                    (
+                      chronologicalEvents.find(
+                        (event) =>
+                          new Date(event.starts_at).toLocaleDateString(
+                            "en-CA",
+                            { timeZone: event.timezone },
+                          ) === data.wedding.date.slice(0, 10),
+                      ) ?? chronologicalEvents[0]
+                    )?.starts_at || data.wedding.date
                   }
                   locale={locale}
                   married={data.wedding.status === "memories"}
+                  variant="sunset"
+                  location={data.wedding.location}
+                  calendarHref={"/api/guest/calendar?token=" + data.token}
                 />
               </section>
               <section className="guest-travel" id="travel">
