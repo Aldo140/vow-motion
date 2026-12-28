@@ -40,6 +40,7 @@ import "./studio-momentum.css";
 import "./studio-showcase.css";
 import "./guest-botanical.css";
 import "./content.css";
+import "./guest-opening-v3.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {

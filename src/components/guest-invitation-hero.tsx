@@ -6,13 +6,16 @@ import {
   ArrowCounterClockwiseIcon,
   CalendarBlankIcon,
 } from "@phosphor-icons/react";
+import { useLayoutEffect, useState } from "react";
 import type { GuestData } from "@/lib/types";
+import { takeArrival } from "./guest-invitation-gate";
 import { formatDate, getWorld } from "@/lib/worlds";
 import { guestFirstNamesLine } from "@/lib/guest-display";
 import GuestKeepsake from "./guest-keepsake";
 import { weddingBotanical } from "@/lib/wedding-design";
 import {
   CherryBlossomBranch,
+  CherryBlossomDrift,
   CherryBlossomPetals,
   CherryBlossomMark,
 } from "./guest-botanical";
@@ -34,13 +37,24 @@ export default function GuestInvitationHero({
     (a, b) => Date.parse(a.starts_at) - Date.parse(b.starts_at),
   )[0];
   const calendar = locale === "en" ? "Add to calendar" : "Añadir al calendario";
+  // Straight out of the opening, the invitation settles out of the same warm
+  // light the envelope rose into: the veil lifts, petals fall once, the names
+  // are inked in and the bough comes into flower.
+  const [arrival, setArrival] = useState(false);
+  useLayoutEffect(() => {
+    if (!takeArrival()) return;
+    setArrival(true);
+    window.setTimeout(() => setArrival(false), 5200);
+  }, []);
   return (
     <section
-      className={`guest-hero atelier-invitation ${blossom ? "blossom-invitation" : ""}`}
+      className={`guest-hero atelier-invitation ${blossom ? "blossom-invitation" : ""} ${arrival ? "hero-arrival" : ""}`}
       aria-label={
         locale === "en" ? "Your personal invitation" : "Tu invitación personal"
       }
     >
+      {arrival && <span className="opening-light hero-veil" aria-hidden="true" />}
+      {arrival && blossom && <CherryBlossomDrift className="arrival-shower" />}
       <div className="atelier-heading">
         <span>
           {locale === "en"
