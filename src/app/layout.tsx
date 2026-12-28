@@ -37,6 +37,7 @@ import "./admin.css";
 import "./day-finder.css";
 import "./experience.css";
 import "./studio-momentum.css";
+import "./studio-showcase.css";
 import "./guest-botanical.css";
 import "./content.css";
 export const metadata: Metadata = {
