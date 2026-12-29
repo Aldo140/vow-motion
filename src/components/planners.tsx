@@ -476,6 +476,10 @@ export default function Planners() {
             No countdown and no invented deadline. We will accept only the
             number of pilots our team can personally support.
           </p>
+          <p className="dh-planners-note">
+            Your couples&rsquo; details stay private.{" "}
+            <a href="/planners/privacy">How we handle data</a>
+          </p>
         </section>
 
         <OfferQuestions planner />

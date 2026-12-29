@@ -51,6 +51,9 @@ import {
   initiateTransfer,
   pendingTransferForWedding,
 } from "@/lib/ownership-transfer";
+import { connectionsAction } from "@/lib/connections-api";
+import { notifyGuestList, notifyRsvp } from "@/lib/webhooks";
+import { rsvpEvents } from "@/lib/webhook-core";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 type Context = { params: Promise<{ path: string[] }> };
@@ -370,6 +373,8 @@ async function handler(request: NextRequest, context: Context) {
           ),
         );
       }
+      if (action === "connections")
+        return await connectionsAction(item, method, weddingId, user.id, role, body);
       if (action === "export") {
         const data = await studioData(weddingId);
         const sheet = request.nextUrl.searchParams.get("sheet") ?? "guests";
@@ -602,6 +607,7 @@ async function handler(request: NextRequest, context: Context) {
           user.id,
           `${added.length} guest${added.length === 1 ? "" : "s"} added`,
         );
+        notifyGuestList(weddingId, "added", added.length);
         return json({ added: added.length });
       }
       if (action === "guests" && method === "PATCH") {
@@ -630,6 +636,7 @@ async function handler(request: NextRequest, context: Context) {
           ],
         );
         if (!result.rows.length) throw new HttpError(404, "Guest not found.");
+        notifyGuestList(weddingId, "updated", 1);
         return json({ ok: true });
       }
       if (action === "guests" && method === "DELETE") {
@@ -640,6 +647,7 @@ async function handler(request: NextRequest, context: Context) {
           weddingId,
         ]);
         await audit(weddingId, user.id, "Guest removed");
+        notifyGuestList(weddingId, "removed", 1);
         return json({ ok: true });
       }
       if (action === "events" && (method === "POST" || method === "PATCH")) {
@@ -1242,6 +1250,14 @@ async function handler(request: NextRequest, context: Context) {
           }
         });
         await audit(weddingId, "guest", `${data.household} saved their RSVP`);
+        notifyRsvp(
+          weddingId,
+          data.guests[0].household_id,
+          rsvpEvents(
+            data.guests.some((g) => g.status !== "pending"),
+            input.responses,
+          ),
+        );
         return json({ ok: true });
       }
       if (action === "contact" && method === "POST") {

@@ -19,6 +19,7 @@ import {
   SettingsManager,
   TravelManager,
 } from "@/components/studio-tools";
+import { Connections } from "@/components/studio/connections";
 import { Insights } from "@/components/studio/insights";
 import { Invitations } from "@/components/studio/invitations";
 import { Overview } from "@/components/studio/overview";
@@ -34,6 +35,7 @@ import {
   HouseIcon,
   ImagesIcon,
   MapTrifoldIcon,
+  PlugsConnectedIcon,
   SwatchesIcon,
   UserPlusIcon,
   UsersIcon,
@@ -62,6 +64,7 @@ export const navigation = [
   ["Photos & memories", "photos", ImagesIcon, PhotosManager],
   ["Insights", "analytics", ChartBarIcon, Insights],
   ["Collaborators", "collaborators", UserPlusIcon, CollaboratorsManager],
+  ["Connections", "connections", PlugsConnectedIcon, Connections],
   ["Settings", "settings", GearSixIcon, SettingsManager],
   ["Guest questions", "requests", ChatCircleTextIcon, RequestsManager],
   ["Pilot feedback", "feedback", ChatCircleTextIcon, FeedbackManager],

@@ -12,6 +12,8 @@ import {
 import { formatDate } from "@/lib/worlds";
 import { Arrow } from "../ui";
 import type { PanelProps } from "./shared";
+import { WorksWith } from "./integrations";
+import "@/app/data-handling.css";
 
 // A planner showcase opens on one page a planner can read in seconds: where the
 // replies stand, what the caterer needs, who still has to answer, and how the
@@ -414,6 +416,8 @@ export function ShowcaseOverview({ data, refresh }: PanelProps) {
         </section>
       </div>
 
+      <WorksWith data={data} />
+
       <section className="sc-fit" aria-labelledby="sc-fit-title">
         <div className="sc-fit-copy">
           <h2 id="sc-fit-title">How it fits your workflow</h2>
@@ -442,8 +446,9 @@ export function ShowcaseOverview({ data, refresh }: PanelProps) {
             </li>
           </ul>
           <p className="sc-honest">
-            There is no live sync with CRMs or planning software yet. Files go
-            in and out by CSV.
+            Planning CRMs do not take guest replies through any API, so there
+            is no direct sync. Every reply can be sent automatically through
+            Zapier, Make or n8n, and files go in and out by CSV.
           </p>
         </div>
         <div className="sc-price">
@@ -461,6 +466,19 @@ export function ShowcaseOverview({ data, refresh }: PanelProps) {
             Open the guest invitation <Arrow size={15} />
           </a>
         </div>
+      </section>
+
+      <section className="sc-privacy" aria-labelledby="sc-privacy-title">
+        <div>
+          <h2 id="sc-privacy-title">Privacy, in short</h2>
+          <p>
+            Guests see only their own household, through a private link. No
+            ads, no trackers, nothing sold. Export or delete everything
+            whenever you like, and your clients never appear in our marketing
+            without written permission.
+          </p>
+        </div>
+        <a href="/planners/privacy">How we handle data</a>
       </section>
     </div>
   );

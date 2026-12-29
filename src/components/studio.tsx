@@ -24,6 +24,7 @@ const showcaseNav: Record<string, string> = {
   messages: "Reminders",
   travel: "Travel & stay",
   experience: "Invitation design",
+  connections: "Connections",
 };
 import { PreviewButton, type PanelProps } from "./studio/shared";
 import { useStudioData } from "./studio/use-studio-data";
