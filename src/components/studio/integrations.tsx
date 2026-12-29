@@ -1,7 +1,5 @@
 "use client";
 import {
-  AddressBookIcon,
-  ChatCircleDotsIcon,
   FileCsvIcon,
 } from "@phosphor-icons/react";
 import Link from "next/link";
@@ -20,6 +18,8 @@ type Integration = {
   key: string;
   name: string;
   mark?: BrandMark;
+  /** Official app icon from the brand's own site, for tools simple-icons lacks. */
+  image?: string;
   fallback?: ReactNode;
   how: string;
   /** Host suffixes that mean this tool is the live webhook destination. */
@@ -34,11 +34,11 @@ export const integrations: Integration[] = [
   { key: "googlesheets", name: "Google Sheets", mark: brandMarks.googlesheets, how: "Every reply as a row, via Zapier or Make", base: "recipe" },
   { key: "airtable", name: "Airtable", mark: brandMarks.airtable, how: "Replies as records, via Zapier or Make", base: "recipe" },
   { key: "gmail", name: "Gmail", mark: brandMarks.gmail, how: "Decline alerts, via Zapier or Make", base: "recipe" },
-  { key: "slack", name: "Slack", fallback: <ChatCircleDotsIcon size={20} weight="duotone" />, how: "Decline alerts, via Zapier or Make", base: "recipe" },
-  { key: "honeybook", name: "HoneyBook", fallback: <AddressBookIcon size={20} weight="duotone" />, how: "Task or note via Zapier; guests stay in your Sheet", base: "recipe" },
-  { key: "dubsado", name: "Dubsado", fallback: <AddressBookIcon size={20} weight="duotone" />, how: "Task or note via Zapier; guests stay in your Sheet", base: "recipe" },
-  { key: "17hats", name: "17hats", fallback: <AddressBookIcon size={20} weight="duotone" />, how: "Task or note via Zapier; guests stay in your Sheet", base: "recipe" },
-  { key: "aisleplanner", name: "Aisle Planner", fallback: <AddressBookIcon size={20} weight="duotone" />, how: "By Individual guest export, paste into their template", base: "export" },
+  { key: "slack", name: "Slack", image: "/images/brands/slack.webp", how: "Decline alerts, via Zapier or Make", base: "recipe" },
+  { key: "honeybook", name: "HoneyBook", image: "/images/brands/honeybook.webp", how: "Task or note via Zapier; guests stay in your Sheet", base: "recipe" },
+  { key: "dubsado", name: "Dubsado", image: "/images/brands/dubsado.webp", how: "Task or note via Zapier; guests stay in your Sheet", base: "recipe" },
+  { key: "17hats", name: "17hats", image: "/images/brands/17hats.webp", how: "Task or note via Zapier; guests stay in your Sheet", base: "recipe" },
+  { key: "aisleplanner", name: "Aisle Planner", image: "/images/brands/aisleplanner.webp", how: "By Individual guest export, paste into their template", base: "export" },
   { key: "csv", name: "Excel & CSV", fallback: <FileCsvIcon size={20} weight="duotone" />, how: "Import a list, export any sheet", base: "export" },
 ];
 
@@ -52,6 +52,12 @@ export function statusFor(item: Integration, destination: string | null, enabled
 }
 
 export function Mark({ item, size = 22 }: { item: Integration; size?: number }) {
+  if (item.image)
+    return (
+      <span className="cx-mark cx-mark-image">
+        <img src={item.image} alt={item.name} width={size + 6} height={size + 6} loading="lazy" />
+      </span>
+    );
   return item.mark ? (
     <span className="cx-mark" style={{ ["--brand" as string]: item.mark.hex }}>
       <svg viewBox="0 0 24 24" width={size} height={size} role="img" aria-label={item.mark.title}>
