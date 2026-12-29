@@ -12,6 +12,7 @@ import {
 import { formatDate } from "@/lib/worlds";
 import { Arrow } from "../ui";
 import type { PanelProps } from "./shared";
+import "@/app/data-handling.css";
 
 // A planner showcase opens on one page a planner can read in seconds: where the
 // replies stand, what the caterer needs, who still has to answer, and how the
@@ -461,6 +462,19 @@ export function ShowcaseOverview({ data, refresh }: PanelProps) {
             Open the guest invitation <Arrow size={15} />
           </a>
         </div>
+      </section>
+
+      <section className="sc-privacy" aria-labelledby="sc-privacy-title">
+        <div>
+          <h2 id="sc-privacy-title">Privacy, in short</h2>
+          <p>
+            Guests see only their own household, through a private link. No
+            ads, no trackers, nothing sold. Export or delete everything
+            whenever you like, and your clients never appear in our marketing
+            without written permission.
+          </p>
+        </div>
+        <a href="/planners/privacy">How we handle data</a>
       </section>
     </div>
   );

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Planners from "@/components/planners";
 import { pageMetadata } from "@/lib/seo";
+import "../data-handling.css";
 export const metadata: Metadata = pageMetadata({
   title: "Guest list & RSVP software for wedding planners",
   description:
