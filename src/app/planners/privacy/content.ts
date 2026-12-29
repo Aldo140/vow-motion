@@ -100,6 +100,11 @@ export const outsideProviders = [
     role: "Takes card payments on its own secure page. Card numbers never reach us.",
     optional: true,
   },
+  {
+    name: "Your own webhook (Zapier, Make or n8n)",
+    role: "Only if the planner connects one in Studio. Reply updates go to the address the planner chose, signed so it can be verified. Guest emails and phone numbers are left out unless the planner switches them on.",
+    optional: true,
+  },
 ] as const;
 
 // src/proxy.ts CSP; src/lib/auth.ts sessions, scrypt, rateLimit, audit;
