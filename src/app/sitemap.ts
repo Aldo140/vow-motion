@@ -5,6 +5,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const core = [
     "/",
     "/planners",
+    "/planners/privacy",
     "/experience",
     "/guides",
     "/start",
