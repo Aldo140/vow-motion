@@ -7,6 +7,7 @@ import { MomentumLink } from "./momentum";
 import { CherryBlossomMark } from "../guest-botanical";
 import { Arrow } from "../ui";
 import Link from "next/link";
+import { WorksWith } from "./integrations";
 
 export function Overview({ data }: PanelProps) {
   const model = weddingMomentum(data),
@@ -169,6 +170,7 @@ export function Overview({ data }: PanelProps) {
           ))}
         </div>
       </section>
+      <WorksWith data={data} />
       <section className="momentum-recent">
         <span className="eyebrow">WHAT HAS CHANGED</span>
         <h2>Little updates</h2>
